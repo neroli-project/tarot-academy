@@ -1635,54 +1635,118 @@
 
     function getSpreadDiagramHtml(type) {
       const slot = (n, label, extra = '') => `
-        <div class="spread-slot rounded-lg p-2 flex flex-col items-center justify-center text-center shadow-md ${extra}">
-          <span class="w-5 h-5 rounded-full bg-mystic-gold text-mystic-950 font-bold text-xs flex items-center justify-center mb-1">${n}</span>
+        <div class="spread-slot rounded-lg p-1.5 flex flex-col items-center justify-center text-center shadow-md z-10 ${extra}">
+          <span class="w-5 h-5 rounded-full bg-mystic-gold text-mystic-950 font-bold text-xs flex items-center justify-center mb-0.5 shrink-0">${n}</span>
           <span class="text-[10px] text-mystic-goldLight leading-tight font-medium">${label}</span>
         </div>
       `;
 
       if (type === 'one') {
-        return `<div class="flex justify-center py-6">${slot(1, '結論・核心', 'w-24 h-36')}</div>`;
+        return `<div class="flex justify-center py-8">${slot(1, '結論・核心', 'w-24 h-36')}</div>`;
       }
       if (type === 'two') {
-        return `<div class="flex justify-center gap-6 py-6">${slot(1, '自分 / 現状', 'w-24 h-36')}${slot(2, '相手 / 対策', 'w-24 h-36')}</div>`;
+        return `<div class="flex justify-center gap-6 py-8">${slot(1, '自分 / 現状', 'w-24 h-36')}${slot(2, '相手 / 対策', 'w-24 h-36')}</div>`;
       }
       if (type === 'three') {
-        return `<div class="flex justify-center gap-4 py-6">${slot(1, '過去', 'w-22 h-32')}${slot(2, '現在', 'w-22 h-32')}${slot(3, '未来', 'w-22 h-32')}</div>`;
+        return `<div class="flex justify-center gap-4 py-8">${slot(1, '過去', 'w-22 h-32')}${slot(2, '現在', 'w-22 h-32')}${slot(3, '未来', 'w-22 h-32')}</div>`;
       }
       if (type === 'cross') {
         return `
-          <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto py-4 place-items-center">
-            <div></div>${slot(3, '対策', 'w-20 h-28')}<div></div>
-            ${slot(1, '現状', 'w-20 h-28')}${slot(2, '障害', 'w-20 h-28')}${slot(4, '結果', 'w-20 h-28')}
+          <div class="py-6 space-y-3">
+            <div class="grid grid-cols-4 gap-2 max-w-sm mx-auto place-items-center">
+              ${slot(1, '現状', 'w-18 h-26')}
+              ${slot(2, '障害', 'w-18 h-26')}
+              ${slot(3, '対策', 'w-18 h-26')}
+              ${slot(4, '結果', 'w-18 h-26')}
+            </div>
+            <p class="text-[10px] text-center text-gray-400">※1〜4を横一列に並べて流れと解決策を読み解きます</p>
           </div>
         `;
       }
       if (type === 'horseshoe') {
         return `
-          <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto py-4 place-items-center">
-            ${slot(1, '過去', 'w-18 h-24')}<div></div>${slot(7, '最終結果', 'w-18 h-24 border-mystic-gold')}
-            ${slot(2, '現在', 'w-18 h-24')}${slot(4, '助言', 'w-18 h-24')}${slot(6, '障害', 'w-18 h-24')}
-            <div></div>${slot(3, '近未来', 'w-18 h-24')}${slot(5, '周囲環境', 'w-18 h-24')}
+          <div class="relative max-w-xs mx-auto h-80 my-2 select-none">
+            <!-- 背景のU字（馬蹄）ガイドライン -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 320">
+              <path d="M 48 45 L 48 180 C 48 275, 252 275, 252 180 L 252 45" fill="none" stroke="rgba(212, 175, 55, 0.35)" stroke-width="2" stroke-dasharray="5 5" />
+            </svg>
+            <!-- 左列（1:過去, 2:現在） -->
+            <div class="absolute top-3 left-3 w-18 h-22">${slot(1, '過去', 'w-full h-full')}</div>
+            <div class="absolute top-32 left-3 w-18 h-22">${slot(2, '現在', 'w-full h-full')}</div>
+            <!-- 下部カーブ（3:近未来, 4:助言） -->
+            <div class="absolute bottom-3 left-14 w-18 h-22">${slot(3, '近未来', 'w-full h-full')}</div>
+            <div class="absolute bottom-3 right-14 w-18 h-22">${slot(4, '助言', 'w-full h-full')}</div>
+            <!-- 右列（5:周囲環境, 6:障害, 7:最終結果） -->
+            <div class="absolute top-32 right-3 w-18 h-22">${slot(5, '周囲環境', 'w-full h-full')}</div>
+            <div class="absolute top-3 right-3 w-18 h-22">${slot(7, '最終結果', 'w-full h-full border-mystic-gold ring-1 ring-mystic-gold/50')}</div>
+            <div class="absolute top-16 left-1/2 -translate-x-1/2 w-18 h-22">${slot(6, '障害', 'w-full h-full')}</div>
           </div>
         `;
       }
       if (type === 'hexagram') {
         return `
-          <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto py-4 place-items-center">
-            <div></div>${slot(1, '過去', 'w-18 h-24')}<div></div>
-            ${slot(5, '相手・環境', 'w-18 h-24')}${slot(7, '最終結論', 'w-18 h-24 border-mystic-gold')}${slot(6, '自分の本音', 'w-18 h-24')}
-            ${slot(3, '近未来', 'w-18 h-24')}${slot(4, '対策', 'w-18 h-24')}${slot(2, '現在', 'w-18 h-24')}
+          <div class="relative max-w-xs mx-auto h-96 my-2 select-none">
+            <!-- 背景の六芒星（△と▽の重なり）SVGライン -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 380">
+              <!-- 上向き三角形 △ (1 - 2 - 3) -->
+              <polygon points="150,38 258,265 42,265" fill="rgba(212, 175, 55, 0.04)" stroke="rgba(212, 175, 55, 0.45)" stroke-width="1.5" stroke-dasharray="4 3" />
+              <!-- 下向き三角形 ▽ (5 - 6 - 4) -->
+              <polygon points="42,115 258,115 150,342" fill="rgba(159, 122, 234, 0.04)" stroke="rgba(212, 175, 55, 0.45)" stroke-width="1.5" stroke-dasharray="4 3" />
+            </svg>
+
+            <!-- 上頂点：1 (過去) -->
+            <div class="absolute top-1 left-1/2 -translate-x-1/2 w-16 h-20">${slot(1, '過去', 'w-full h-full')}</div>
+
+            <!-- 上辺左右：5 (相手・環境) / 6 (自分の本音) -->
+            <div class="absolute top-20 left-2 w-16 h-20">${slot(5, '相手・環境', 'w-full h-full')}</div>
+            <div class="absolute top-20 right-2 w-16 h-20">${slot(6, '自分の本音', 'w-full h-full')}</div>
+
+            <!-- 中央：7 (最終結論) -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-18 h-22">${slot(7, '最終結論', 'w-full h-full border-mystic-gold ring-1 ring-mystic-gold/60 bg-mystic-800/95')}</div>
+
+            <!-- 下辺左右：3 (近未来) / 2 (現在) -->
+            <div class="absolute bottom-20 left-2 w-16 h-20">${slot(3, '近未来', 'w-full h-full')}</div>
+            <div class="absolute bottom-20 right-2 w-16 h-20">${slot(2, '現在', 'w-full h-full')}</div>
+
+            <!-- 下頂点：4 (対策) -->
+            <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-16 h-20">${slot(4, '対策', 'w-full h-full')}</div>
           </div>
+          <p class="text-[10px] text-center text-gray-400 mt-1">※上向き三角形(1-2-3)と下向き三角形(4-5-6)が重なる六芒星配置</p>
         `;
       }
       if (type === 'celtic') {
         return `
-          <div class="grid grid-cols-4 gap-2 max-w-md mx-auto py-4 place-items-center">
-            <div></div>${slot(3, '顕在意識', 'w-16 h-22')}<div></div>${slot(10, '最終結果', 'w-16 h-22 border-mystic-gold')}
-            ${slot(5, '過去', 'w-16 h-22')}${slot(1, '現状/2障害', 'w-16 h-22')}${slot(6, '近未来', 'w-16 h-22')}${slot(9, '願望と恐れ', 'w-16 h-22')}
-            <div></div>${slot(4, '潜在意識', 'w-16 h-22')}<div></div>${slot(8, '周囲環境', 'w-16 h-22')}
-            <div></div><div></div><div></div>${slot(7, '本音・立場', 'w-16 h-22')}
+          <div class="py-3 space-y-2">
+            <div class="grid grid-cols-5 gap-1.5 max-w-sm mx-auto place-items-center">
+              <!-- 1行目 -->
+              <div></div>
+              <div>${slot(3, '顕在意識', 'w-14 h-20')}</div>
+              <div></div>
+              <div></div>
+              <div>${slot(10, '最終結果', 'w-14 h-20 border-mystic-gold')}</div>
+
+              <!-- 2行目（十字の中段＋右柱） -->
+              <div>${slot(5, '過去', 'w-14 h-20')}</div>
+              <div>${slot(1, '現状', 'w-14 h-20 border-mystic-gold/70')}</div>
+              <div>${slot(2, '障害', 'w-14 h-20 border-amber-400/60')}</div>
+              <div>${slot(6, '近未来', 'w-14 h-20')}</div>
+              <div>${slot(9, '願望と恐れ', 'w-14 h-20')}</div>
+
+              <!-- 3行目 -->
+              <div></div>
+              <div>${slot(4, '潜在意識', 'w-14 h-20')}</div>
+              <div></div>
+              <div></div>
+              <div>${slot(8, '周囲環境', 'w-14 h-20')}</div>
+
+              <!-- 4行目 -->
+              <div></div>
+              <div></div>
+              <div></div>
+              <div></div>
+              <div>${slot(7, '本音・立場', 'w-14 h-20')}</div>
+            </div>
+            <p class="text-[10px] text-center text-gray-400">※左に十字（1〜6）、右に4枚の柱（下から7→8→9→10）を配置</p>
           </div>
         `;
       }
@@ -2254,14 +2318,14 @@
       }
 
       resultsGrid.innerHTML = filtered.map(card => `
-        <div onclick="openCardModal('${card.id}')" class="tarot-card-frame rounded-2xl p-4 cursor-pointer flex gap-4 items-start">
-          <div class="w-20 shrink-0">
-            ${getCardVisualHtml(card, false, 'h-32')}
+        <div onclick="openCardModal('${card.id}')" class="tarot-card-frame rounded-2xl p-4 cursor-pointer flex gap-4 items-center group">
+          <div class="w-24 sm:w-28 shrink-0">
+            ${getCardVisualHtml(card, false, 'h-36 sm:h-40')}
           </div>
           <div class="flex-1 min-w-0 space-y-2">
             <div>
-              <span class="text-[10px] bg-mystic-purple/30 text-mystic-accent px-2 py-0.5 rounded">${card.arcanaLabel}</span>
-              <h3 class="font-serif font-bold text-base text-white mt-1 truncate">${card.fullName}</h3>
+              <span class="text-[10px] bg-mystic-purple/30 text-mystic-accent px-2 py-0.5 rounded font-bold">${card.arcanaLabel}</span>
+              <h3 class="font-serif font-bold text-base sm:text-lg text-white mt-1 truncate group-hover:text-mystic-goldLight transition">${card.fullName}</h3>
             </div>
             <div class="text-xs space-y-1">
               <div class="text-emerald-300 truncate"><span class="font-bold">正：</span>${card.uprightKeywords.join('・')}</div>
