@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcana Academy - タロット講座＆実践アプリ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Shippori Mincho (明朝体) & Zen Kaku Gothic New (ゴシック体) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Shippori+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Mystical Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Kaku Gothic New"', 'sans-serif'],
+            serif: ['"Shippori Mincho"', 'serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            mystic: {
+              950: '#090714',
+              900: '#120f26',
+              800: '#1e193d',
+              700: '#2d2659',
+              gold: '#d4af37',
+              goldLight: '#f3e5ab',
+              purple: '#6b46c1',
+              accent: '#9f7aea'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* カスタムスクロールバーと神秘的な背景エフェクト */
+    body {
+      background-color: #090714;
+      color: #f3f4f6;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(107, 70, 193, 0.15), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.12), transparent 25%);
+      background-attachment: fixed;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2d2659;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
+    }
+
+    /* カード反転アニメーション用 */
+    .card-reversed {
+      transform: rotate(180deg);
+    }
+    
+    .tarot-card-frame {
+      background: linear-gradient(135deg, #1e193d 0%, #120f26 100%);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(212, 175, 55, 0.1);
+      transition: all 0.3s ease;
+    }
+    .tarot-card-frame:hover {
+      border-color: #d4af37;
+      box-shadow: 0 6px 25px rgba(212, 175, 55, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(to right, #f3e5ab, #d4af37, #f3e5ab);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* タブのアクティブ状態 */
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.2) 0%, rgba(107, 70, 193, 0.2) 100%);
+      border-left: 3px solid #d4af37;
+      color: #f3e5ab;
+    }
+
+    /* 印刷やスプレッド図のグリッド調整 */
+    .spread-slot {
+      border: 1px dashed rgba(212, 175, 55, 0.5);
+      background: rgba(30, 25, 61, 0.6);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row font-sans antialiased selection:bg-mystic-gold selection:text-mystic-950">
+
+  <!-- モバイル用ヘッダー -->
+  <header class="md:hidden bg-mystic-900/95 backdrop-blur-md border-b border-mystic-gold/30 p-4 sticky top-0 z-40 flex items-center justify-between">
+    <div class="flex items-center space-x-2">
+      <i class="fa-solid fa-moon text-mystic-gold text-xl"></i>
+      <h1 class="font-cinzel text-lg font-bold tracking-wider gold-gradient-text">ARCANA ACADEMY</h1>
+    </div>
+    <button id="mobile-menu-btn" class="text-mystic-goldLight p-2 rounded-lg border border-mystic-gold/30 hover:bg-mystic-800">
+      <i class="fa-solid fa-bars text-lg"></i>
+    </button>
+  </header>
+
+  <!-- サイドバーナビゲーション (9つのカリキュラム) -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-300 ease-in-out z-50 w-72 bg-mystic-900/95 md:bg-mystic-900/80 backdrop-blur-xl border-r border-mystic-gold/20 flex flex-col h-screen">
+    <div class="p-6 border-b border-mystic-gold/20 hidden md:flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-full bg-mystic-800 border border-mystic-gold flex items-center justify-center shadow-lg shadow-mystic-gold/20">
+        <i class="fa-solid fa-star-and-crescent text-mystic-gold"></i>
+      </div>
+      <div>
+        <h1 class="font-cinzel text-lg font-bold tracking-wider gold-gradient-text">ARCANA ACADEMY</h1>
+        <p class="text-xs text-gray-400">本格タロット講座＆実践システム</p>
+      </div>
+    </div>
+
+    <!-- モバイルメニュー閉じるボタン -->
+    <div class="md:hidden p-4 flex justify-between items-center border-b border-mystic-gold/20">
+      <span class="font-serif text-mystic-goldLight font-bold">講座メニュー</span>
+      <button id="close-menu-btn" class="text-gray-400 hover:text-white p-2">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto py-4 space-y-1 px-3">
+      <div class="px-3 py-1.5 text-xs font-semibold text-mystic-gold/70 uppercase tracking-wider">基礎知識編</div>
+      <button onclick="switchTab('history')" data-tab="history" class="nav-btn active w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">1</span>
+        <span>タロットの歴史と起源</span>
+      </button>
+      <button onclick="switchTab('difference')" data-tab="difference" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">2</span>
+        <span>大アルカナと小アルカナの違い</span>
+      </button>
+
+      <div class="px-3 pt-4 pb-1.5 text-xs font-semibold text-mystic-gold/70 uppercase tracking-wider">カード解説（画像設定可）</div>
+      <button onclick="switchTab('major')" data-tab="major" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">3</span>
+        <span>大アルカナ22枚の説明</span>
+      </button>
+      <button onclick="switchTab('minor')" data-tab="minor" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">4</span>
+        <span>小アルカナ56枚の説明</span>
+      </button>
+
+      <div class="px-3 pt-4 pb-1.5 text-xs font-semibold text-mystic-gold/70 uppercase tracking-wider">占術・スプレッド</div>
+      <button onclick="switchTab('spreads')" data-tab="spreads" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">5</span>
+        <span>スプレッドの種類と図解</span>
+      </button>
+      <button onclick="switchTab('categories')" data-tab="categories" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">6</span>
+        <span>カテゴリ別のスプレッド</span>
+      </button>
+
+      <div class="px-3 pt-4 pb-1.5 text-xs font-semibold text-mystic-gold/70 uppercase tracking-wider">実践・ツール</div>
+      <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">7</span>
+        <span>タロットクイズ100問</span>
+      </button>
+      <button onclick="switchTab('practice')" data-tab="practice" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">8</span>
+        <span>スプレッド練習＆メモ帳</span>
+      </button>
+      <button onclick="switchTab('dictionary')" data-tab="dictionary" class="nav-btn w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm text-gray-300 hover:bg-mystic-800/60 transition text-left">
+        <span class="w-6 text-center text-mystic-gold">9</span>
+        <span>高速タロット辞書</span>
+      </button>
+    </nav>
+
+    <!-- 画像データ管理ボタン -->
+    <div class="p-4 border-t border-mystic-gold/20 bg-mystic-950/50">
+      <button onclick="openImageManagerModal()" class="w-full py-2 px-3 rounded-lg bg-mystic-800 hover:bg-mystic-700 border border-mystic-gold/40 text-xs text-mystic-goldLight flex items-center justify-center space-x-2 transition">
+        <i class="fa-regular fa-images"></i>
+        <span>カード画像の登録・一括管理</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- メインコンテンツエリア -->
+  <main class="flex-1 h-screen overflow-y-auto p-4 md:p-8 lg:p-10 relative">
+    <div class="max-w-6xl mx-auto pb-20">
+      
+      <!-- =========================================================
+           1. タロットカードの歴史と起源
+           ========================================================= -->
+      <section id="tab-history" class="tab-content space-y-8">
+        <div class="border-b border-mystic-gold/30 pb-4">
+          <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 01</span>
+          <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">タロットカードの歴史と起源</h2>
+          <p class="text-gray-400 text-sm mt-2">単なる遊戯用カードから、深遠な心理・運命の鏡へと進化したタロットの歩みを学びます。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-mystic-gold/20 flex items-center justify-center text-mystic-gold">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <h3 class="text-lg font-serif font-bold text-mystic-goldLight">15世紀イタリア：貴族の遊戯「トリオンフィ」</h3>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              現存する最古のタロットは、15世紀半ばの北イタリア（ミラノやフェラーラ）の貴族たちの間で流行した<strong>「カルテ・ダ・トリオンフィ（凱旋のカード）」</strong>です。有名な「ヴィスコンティ・スフォルツァ版」は、豪華な金箔が施された美術品であり、当時は占いではなくトリックテイキング形式のカードゲームとして遊ばれていました。
+            </p>
+          </div>
+
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-mystic-purple/30 flex items-center justify-center text-mystic-accent">
+                <i class="fa-solid fa-eye"></i>
+              </div>
+              <h3 class="text-lg font-serif font-bold text-mystic-goldLight">18世紀フランス：神秘主義と占術への転換</h3>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              フランスへ渡ったタロットは「マルセイユ版」として標準化されます。18世紀後半、フランスの神秘学者クール・ド・ジェブランが「タロットの起源は古代エジプトの叡智（トートの書）にある」と提唱したことで、タロットは一気に<strong>神秘思想・占い（カートマンシー）の道具</strong>としての地位を確立しました。
+            </p>
+          </div>
+
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-mystic-gold/20 flex items-center justify-center text-mystic-gold">
+                <i class="fa-solid fa-wand-sparkles"></i>
+              </div>
+              <h3 class="text-lg font-serif font-bold text-mystic-goldLight">19世紀末イギリス：黄金の夜明け団の体系化</h3>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              イギリスの魔術結社「黄金の夜明け団（ゴールデン・ドーン）」は、タロットの78枚を<strong>西洋占星術、カバラ（生命の樹）、四大元素、ヘブライ文字</strong>と厳密に結びつけました。これにより、タロットは宇宙の法則を映し出す精巧な象徴体系へと昇華しました。
+            </p>
+          </div>
+
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-mystic-purple/30 flex items-center justify-center text-mystic-accent">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <h3 class="text-lg font-serif font-bold text-mystic-goldLight">1909年：ウェイト・スミス版の誕生</h3>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              黄金の夜明け団の団員だったアーサー・エドワード・ウェイトと画家パメラ・コールマン・スミスによって制作された<strong>「ライダー・ウェイト版」</strong>は、それまで数札（小アルカナ）に記号しか描かれていなかったデザインを一新。すべてのカードに物語性のある絵柄を描いたことで、現代タロットのスタンダードとなりました。
+            </p>
+          </div>
+        </div>
+
+        <!-- 年表タイムライン -->
+        <div class="bg-mystic-900/60 border border-mystic-gold/20 rounded-2xl p-6">
+          <h3 class="font-serif text-lg font-bold text-mystic-goldLight mb-4"><i class="fa-solid fa-hourglass-half mr-2 text-mystic-gold"></i>タロット進化のタイムライン</h3>
+          <div class="space-y-4 border-l-2 border-mystic-gold/40 ml-3 pl-6 relative">
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-mystic-gold absolute -left-[31px] top-1.5"></span>
+              <span class="text-xs font-bold text-mystic-gold">1440年代</span>
+              <p class="text-sm text-gray-200 font-medium">北イタリアでヴィスコンティ・スフォルツァ版が制作される。</p>
+            </div>
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-mystic-gold absolute -left-[31px] top-1.5"></span>
+              <span class="text-xs font-bold text-mystic-gold">17世紀〜18世紀</span>
+              <p class="text-sm text-gray-200 font-medium">木版画による大量印刷で「マルセイユ版」がヨーロッパ全土に普及。</p>
+            </div>
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-mystic-gold absolute -left-[31px] top-1.5"></span>
+              <span class="text-xs font-bold text-mystic-gold">1781年</span>
+              <p class="text-sm text-gray-200 font-medium">エッティラ（ジャン＝バティスト・アリエット）が世界初の占い専用タロットデッキを出版。</p>
+            </div>
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-mystic-gold absolute -left-[31px] top-1.5"></span>
+              <span class="text-xs font-bold text-mystic-gold">1909年</span>
+              <p class="text-sm text-gray-200 font-medium">ウェイト・スミス版（ライダー版）出版。現代タロットの基礎が完成。</p>
+            </div>
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-mystic-gold absolute -left-[31px] top-1.5"></span>
+              <span class="text-xs font-bold text-mystic-gold">1944年</span>
+              <p class="text-sm text-gray-200 font-medium">アレイスター・クロウリーによる「トート・タロット」完成（出版は1969年）。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. 大アルカナと小アルカナの違い
+           ========================================================= -->
+      <section id="tab-difference" class="tab-content hidden space-y-8">
+        <div class="border-b border-mystic-gold/30 pb-4">
+          <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 02</span>
+          <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">大アルカナと小アルカナの違い</h2>
+          <p class="text-gray-400 text-sm mt-2">タロット全78枚を構成する2つのグループ。「アルカナ（Arcana）」はラテン語で「秘密・神秘」を意味します。</p>
+        </div>
+
+        <!-- 比較カード -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 大アルカナ -->
+          <div class="tarot-card-frame rounded-2xl p-6 border-t-4 border-t-mystic-gold">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="text-xs bg-mystic-gold/20 text-mystic-gold px-2.5 py-1 rounded-full font-bold">全 22 枚（0番〜21番）</span>
+                <h3 class="text-xl font-serif font-bold text-white mt-2">大アルカナ（Major Arcana）</h3>
+              </div>
+              <i class="fa-solid fa-sun text-3xl text-mystic-gold/80"></i>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed mb-4">
+              人生における<strong>「大きな転機」「魂の成長段階」「宿命的な出来事」</strong>を表す特別なカード群です。0番の「愚者」が旅に出発し、21番の「世界」で統合と完成に至るまでの<strong>『愚者の旅（フールズ・ジャーニー）』</strong>という一つの壮大な物語を描いています。
+            </p>
+            <ul class="space-y-2 text-sm text-gray-300 bg-mystic-950/60 p-4 rounded-xl">
+              <li><i class="fa-solid fa-check text-mystic-gold mr-2"></i><strong>影響力：</strong>長期的なテーマ、人生の節目、抗えない運命の流れ</li>
+              <li><i class="fa-solid fa-check text-mystic-gold mr-2"></i><strong>リーディング比重：</strong>スプレッドに多く出ると「重要な局面」であることを示唆</li>
+              <li><i class="fa-solid fa-check text-mystic-gold mr-2"></i><strong>象徴性：</strong>普遍的な元型（アーキタイプ）や宇宙の真理</li>
+            </ul>
+          </div>
+
+          <!-- 小アルカナ -->
+          <div class="tarot-card-frame rounded-2xl p-6 border-t-4 border-t-mystic-accent">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <span class="text-xs bg-mystic-purple/30 text-mystic-accent px-2.5 py-1 rounded-full font-bold">全 56 枚（4スート × 14枚）</span>
+                <h3 class="text-xl font-serif font-bold text-white mt-2">小アルカナ（Minor Arcana）</h3>
+              </div>
+              <i class="fa-solid fa-layer-group text-3xl text-mystic-accent/80"></i>
+            </div>
+            <p class="text-sm text-gray-300 leading-relaxed mb-4">
+              日常の中で起こる<strong>「具体的な出来事」「感情の動き」「日々の行動や人間関係」</strong>を細やかに映し出すカード群です。現在のトランプの原型でもあり、4つのスート（組）に分かれ、それぞれ「1（エース）〜10の数札」と「4枚の人物札（コートカード）」で構成されます。
+            </p>
+            <ul class="space-y-2 text-sm text-gray-300 bg-mystic-950/60 p-4 rounded-xl">
+              <li><i class="fa-solid fa-check text-mystic-accent mr-2"></i><strong>影響力：</strong>短期的な状況、日常の選択、自分で変えられる現実</li>
+              <li><i class="fa-solid fa-check text-mystic-accent mr-2"></i><strong>リーディング比重：</strong>大アルカナの背景や「具体的な対策・現状」を補足</li>
+              <li><i class="fa-solid fa-check text-mystic-accent mr-2"></i><strong>構成：</strong>数札（ピップカード）40枚 ＋ 人物札（コートカード）16枚</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 小アルカナの4大元素（スート）解説 -->
+        <div class="bg-mystic-900/70 border border-mystic-gold/20 rounded-2xl p-6">
+          <h3 class="font-serif text-lg font-bold text-mystic-goldLight mb-4">小アルカナを支配する「4つのスートと四大元素」</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-mystic-800/70 p-4 rounded-xl border border-red-500/30">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-red-400"><i class="fa-solid fa-fire mr-1.5"></i>ワンド（棒）</span>
+                <span class="text-xs bg-red-500/20 text-red-300 px-2 py-0.5 rounded">元素：火</span>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">情熱、直感、創造性、仕事、行動力、野心、エネルギーの源泉を表します。（トランプのクラブ）</p>
+            </div>
+            <div class="bg-mystic-800/70 p-4 rounded-xl border border-blue-500/30">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-blue-400"><i class="fa-solid fa-droplet mr-1.5"></i>カップ（聖杯）</span>
+                <span class="text-xs bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded">元素：水</span>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">感情、愛情、共感、人間関係、芸術、無意識、心のつながりを表します。（トランプのハート）</p>
+            </div>
+            <div class="bg-mystic-800/70 p-4 rounded-xl border border-cyan-400/30">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-cyan-300"><i class="fa-solid fa-wind mr-1.5"></i>ソード（剣）</span>
+                <span class="text-xs bg-cyan-500/20 text-cyan-200 px-2 py-0.5 rounded">元素：風</span>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">知性、論理、言葉、決断、試練、葛藤、真実を見抜く力を表します。（トランプのスペード）</p>
+            </div>
+            <div class="bg-mystic-800/70 p-4 rounded-xl border border-emerald-500/30">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-emerald-400"><i class="fa-solid fa-coins mr-1.5"></i>ペンタクル（金貨）</span>
+                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">元素：地</span>
+              </div>
+              <p class="text-xs text-gray-300 leading-relaxed">物質、お金、健康、現実的な成果、仕事の評価、安定や努力を表します。（トランプのダイヤ）</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. 大アルカナ22枚の説明（画像設定機能付き）
+           ========================================================= -->
+      <section id="tab-major" class="tab-content hidden space-y-6">
+        <div class="border-b border-mystic-gold/30 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 03</span>
+            <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">大アルカナ22枚の説明</h2>
+            <p class="text-gray-400 text-sm mt-1">カードをクリックすると詳細・正位置/逆位置の意味・画像アップロード画面が開きます。</p>
+          </div>
+          <div class="text-xs text-mystic-goldLight bg-mystic-800/80 px-3 py-2 rounded-lg border border-mystic-gold/30">
+            <i class="fa-solid fa-camera mr-1.5 text-mystic-gold"></i>各カードにあなたの画像を設定できます
+          </div>
+        </div>
+
+        <!-- 22枚のカードグリッド -->
+        <div id="major-arcana-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <!-- JSで動的生成 -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. 小アルカナの説明（全56枚・正位置/逆位置）
+           ========================================================= -->
+      <section id="tab-minor" class="tab-content hidden space-y-6">
+        <div class="border-b border-mystic-gold/30 pb-4">
+          <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 04</span>
+          <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">小アルカナ56枚の説明</h2>
+          <p class="text-gray-400 text-sm mt-1">4つのスート（ワンド・カップ・ソード・ペンタクル）ごとの象徴と、全56枚の正位置・逆位置を解説します。</p>
+        </div>
+
+        <!-- スート切り替えフィルター -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterMinorSuit('wands')" id="suit-btn-wands" class="suit-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-red-500/20 text-red-300 border border-red-500/50 transition">
+            <i class="fa-solid fa-fire mr-1.5"></i>ワンド（棒・火）14枚
+          </button>
+          <button onclick="filterMinorSuit('cups')" id="suit-btn-cups" class="suit-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-mystic-800 text-gray-300 border border-gray-700 hover:border-blue-400 transition">
+            <i class="fa-solid fa-droplet mr-1.5"></i>カップ（聖杯・水）14枚
+          </button>
+          <button onclick="filterMinorSuit('swords')" id="suit-btn-swords" class="suit-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-mystic-800 text-gray-300 border border-gray-700 hover:border-cyan-400 transition">
+            <i class="fa-solid fa-wind mr-1.5"></i>ソード（剣・風）14枚
+          </button>
+          <button onclick="filterMinorSuit('pentacles')" id="suit-btn-pentacles" class="suit-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-mystic-800 text-gray-300 border border-gray-700 hover:border-emerald-400 transition">
+            <i class="fa-solid fa-coins mr-1.5"></i>ペンタクル（金貨・地）14枚
+          </button>
+        </div>
+
+        <!-- 数字・人物札の共通法則ガイド -->
+        <div id="suit-overview-box" class="bg-mystic-900/80 border border-mystic-gold/20 rounded-xl p-4 text-sm text-gray-300">
+          <!-- JSでスート解説挿入 -->
+        </div>
+
+        <!-- 小アルカナカード一覧 -->
+        <div id="minor-arcana-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- JSで動的生成 -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. スプレッドの種類（図解＋画像アップロード枠付き）
+           ========================================================= -->
+      <section id="tab-spreads" class="tab-content hidden space-y-6">
+        <div class="border-b border-mystic-gold/30 pb-4">
+          <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 05</span>
+          <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">スプレッドの種類と展開図</h2>
+          <p class="text-gray-400 text-sm mt-1">代表的な7つのスプレッド（展開法）の配置図と各ポジションの意味を学びます。各スプレッドに独自の解説画像も添付可能です。</p>
+        </div>
+
+        <!-- スプレッド選択タブ -->
+        <div class="flex flex-wrap gap-2" id="spread-selector-tabs">
+          <!-- JS生成 -->
+        </div>
+
+        <!-- 選択されたスプレッドの詳細と図解 -->
+        <div id="spread-detail-container" class="tarot-card-frame rounded-2xl p-6">
+          <!-- JS生成 -->
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. カテゴリ別のスプレッド
+           ========================================================= -->
+      <section id="tab-categories" class="tab-content hidden space-y-6">
+        <div class="border-b border-mystic-gold/30 pb-4">
+          <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 06</span>
+          <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">カテゴリ別おすすめスプレッド</h2>
+          <p class="text-gray-400 text-sm mt-1">相談内容（人間関係・問題解決・未来予測・自己理解）に合わせて最適なスプレッドを選びましょう。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 人間関係・恋愛 -->
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-pink-500/30 pb-3">
+              <div class="w-10 h-10 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-white">人間関係・恋愛・相性</h3>
+                <p class="text-xs text-pink-300">相手の気持ち、二人の関係性、今後の展開を知る</p>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>① ツーオラクル（2枚引き）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">初心者向け</span>
+                </div>
+                <p class="text-xs text-gray-300">1枚目「自分の気持ち・立場」、2枚目「相手の気持ち・立場」として並べることで、二人の温度差や関係性がシンプルに見えます。</p>
+              </div>
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>② ヘキサグラム（7枚引き）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">詳細分析</span>
+                </div>
+                <p class="text-xs text-gray-300">自分と相手の潜在意識・顕在意識のすり合わせに最適。周囲の環境や最終結果まで立体的に読み解けます。</p>
+              </div>
+              <button onclick="jumpToPractice('hexagram')" class="w-full py-2 text-xs font-bold text-pink-300 border border-pink-500/40 rounded-lg hover:bg-pink-500/10 transition">
+                このカテゴリのスプレッドを練習する →
+              </button>
+            </div>
+          </div>
+
+          <!-- 問題解決・選択 -->
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-amber-500/30 pb-3">
+              <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                <i class="fa-solid fa-key"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-white">問題解決・障害の突破</h3>
+                <p class="text-xs text-amber-300">悩み・トラブルの原因究明と具体的な対策を導く</p>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>① クロススプレッド（4枚引き）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">核心突入</span>
+                </div>
+                <p class="text-xs text-gray-300">「現状」「障害」「対策」「結果」の4点に絞るため、何が問題の本質で、どう行動すべきかが明確になります。</p>
+              </div>
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>② ケルト十字スプレッド（10枚引き）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">本格鑑定</span>
+                </div>
+                <p class="text-xs text-gray-300">問題の根底にある過去や無意識のブロック、周囲の影響まで徹底的に洗い出す伝統的かつ最強の問題解決スプレッドです。</p>
+              </div>
+              <button onclick="jumpToPractice('cross')" class="w-full py-2 text-xs font-bold text-amber-300 border border-amber-500/40 rounded-lg hover:bg-amber-500/10 transition">
+                このカテゴリのスプレッドを練習する →
+              </button>
+            </div>
+          </div>
+
+          <!-- 未来予測・時期 -->
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-cyan-500/30 pb-3">
+              <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                <i class="fa-solid fa-compass"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-white">未来予測・流れの把握</h3>
+                <p class="text-xs text-cyan-300">これからの展開や運命の方向性を時系列で視る</p>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>① スリーカード（過去・現在・未来）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">基本・万能</span>
+                </div>
+                <p class="text-xs text-gray-300">原因（過去）→ 現状（現在）→ 結果（未来）という時間の流れを一本のストーリーとして読み解きます。</p>
+              </div>
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>② ホースシュー（馬蹄形・7枚引き）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">流れと助言</span>
+                </div>
+                <p class="text-xs text-gray-300">過去から未来への流れに加え、「隠れた影響」や「取るべき態度」を含めて未来をより良い方向へ導きます。</p>
+              </div>
+              <button onclick="jumpToPractice('three')" class="w-full py-2 text-xs font-bold text-cyan-300 border border-cyan-500/40 rounded-lg hover:bg-cyan-500/10 transition">
+                このカテゴリのスプレッドを練習する →
+              </button>
+            </div>
+          </div>
+
+          <!-- 自己理解・内観 -->
+          <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+            <div class="flex items-center space-x-3 border-b border-purple-500/30 pb-3">
+              <div class="w-10 h-10 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center">
+                <i class="fa-solid fa-yin-yang"></i>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-white">自己理解・心の整理</h3>
+                <p class="text-xs text-purple-300">自分の本音、潜在意識、今日のテーマと向き合う</p>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>① ワンオラクル（1枚引き）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">毎日の習慣</span>
+                </div>
+                <p class="text-xs text-gray-300">「今の私に必要なメッセージは？」と問いかけて1枚引くことで、自分の内面と深く対話する最高のツールになります。</p>
+              </div>
+              <div class="bg-mystic-950/60 p-3.5 rounded-xl">
+                <div class="flex justify-between items-center font-bold text-mystic-goldLight mb-1">
+                  <span>② ツーオラクル（顕在意識と潜在意識）</span>
+                  <span class="text-xs bg-mystic-800 px-2 py-0.5 rounded">深層心理</span>
+                </div>
+                <p class="text-xs text-gray-300">頭で考えていること（顕在意識）と、心の奥で本当に望んでいること（潜在意識）のギャップに気づくことができます。</p>
+              </div>
+              <button onclick="jumpToPractice('one')" class="w-full py-2 text-xs font-bold text-purple-300 border border-purple-500/40 rounded-lg hover:bg-purple-500/10 transition">
+                このカテゴリのスプレッドを練習する →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. タロットクイズ100問
+           ========================================================= -->
+      <section id="tab-quiz" class="tab-content hidden space-y-6">
+        <div class="border-b border-mystic-gold/30 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 07</span>
+            <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">タロットマスタークイズ 100問</h2>
+            <p class="text-gray-400 text-sm mt-1">歴史・大アルカナ・小アルカナ・スプレッドまで全100問の4択問題に挑戦！</p>
+          </div>
+          <div class="flex items-center space-x-3 bg-mystic-900 px-4 py-2 rounded-xl border border-mystic-gold/30">
+            <span class="text-xs text-gray-400">累計正解数:</span>
+            <span id="quiz-total-score" class="text-lg font-bold text-mystic-gold">0</span>
+            <span class="text-xs text-gray-400">/ 100問</span>
+          </div>
+        </div>
+
+        <!-- クイズモード選択 -->
+        <div class="flex flex-wrap gap-2 items-center justify-between bg-mystic-900/60 p-4 rounded-xl border border-mystic-gold/20">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="startQuizMode('sequential')" id="qmode-seq" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-mystic-gold text-mystic-950">第1問から順番に (1〜100)</button>
+            <button onclick="startQuizMode('random')" id="qmode-rnd" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-mystic-800 text-gray-300 hover:bg-mystic-700">ランダム出題</button>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs text-gray-400">問題ジャンプ:</span>
+            <input type="number" id="quiz-jump-input" min="1" max="100" value="1" class="w-16 bg-mystic-950 border border-mystic-gold/40 rounded px-2 py-1 text-xs text-center text-white">
+            <button onclick="jumpToQuiz()" class="px-2.5 py-1 bg-mystic-800 hover:bg-mystic-700 text-xs rounded border border-mystic-gold/30 text-mystic-goldLight">移動</button>
+          </div>
+        </div>
+
+        <!-- クイズ本体エリア -->
+        <div class="tarot-card-frame rounded-2xl p-6 md:p-8 space-y-6">
+          <div class="flex items-center justify-between">
+            <span id="quiz-number-badge" class="px-3 py-1 rounded-full bg-mystic-gold/20 text-mystic-gold font-bold text-xs">第 1 問 / 全 100 問</span>
+            <span id="quiz-category-badge" class="text-xs text-gray-400 bg-mystic-950 px-3 py-1 rounded-full">カテゴリ：大アルカナ</span>
+          </div>
+
+          <h3 id="quiz-question-text" class="text-lg md:text-xl font-serif font-bold text-white leading-relaxed">
+            読み込み中...
+          </h3>
+
+          <!-- 4択ボタン -->
+          <div id="quiz-options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- JS生成 -->
+          </div>
+
+          <!-- 解説ボックス -->
+          <div id="quiz-feedback-box" class="hidden rounded-xl p-4 border">
+            <div id="quiz-feedback-title" class="font-bold text-base mb-1"></div>
+            <p id="quiz-feedback-explanation" class="text-sm text-gray-200 leading-relaxed"></p>
+          </div>
+
+          <!-- ナビゲーションボタン -->
+          <div class="flex justify-between items-center pt-4 border-t border-mystic-gold/20">
+            <button onclick="prevQuiz()" class="px-4 py-2 rounded-xl bg-mystic-800 hover:bg-mystic-700 text-sm text-gray-300 transition">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i>前の問題
+            </button>
+            <button onclick="nextQuiz()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-mystic-gold to-amber-500 text-mystic-950 font-bold text-sm shadow-lg hover:opacity-90 transition">
+              次の問題へ<i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. スプレッドの練習（カードシャッフル＋意味表示＋メモ保存）
+           ========================================================= -->
+      <section id="tab-practice" class="tab-content hidden space-y-6">
+        <div class="border-b border-mystic-gold/30 pb-4">
+          <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 08</span>
+          <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">スプレッド実践練習＆リーディングメモ</h2>
+          <p class="text-gray-400 text-sm mt-1">ボタンを押してカードを展開し、意味を確認しながら自分だけの解釈メモを保存できます。</p>
+        </div>
+
+        <!-- コントロールパネル -->
+        <div class="bg-mystic-900/90 border border-mystic-gold/30 rounded-2xl p-5 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">スプレッドを選択</label>
+              <select id="practice-spread-select" class="bg-mystic-950 border border-mystic-gold/40 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-mystic-gold">
+                <option value="one">ワンオラクル（1枚引き）</option>
+                <option value="two">ツーオラクル（2枚引き）</option>
+                <option value="three" selected>スリーカード（過去・現在・未来）</option>
+                <option value="cross">クロススプレッド（4枚引き）</option>
+                <option value="horseshoe">ホースシュー（7枚引き）</option>
+                <option value="hexagram">ヘキサグラム（7枚引き）</option>
+                <option value="celtic">ケルト十字スプレッド（10枚引き）</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">使用デッキ範囲</label>
+              <select id="practice-deck-select" class="bg-mystic-950 border border-mystic-gold/40 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-mystic-gold">
+                <option value="all">フルデッキ（全78枚）</option>
+                <option value="major">大アルカナのみ（22枚）</option>
+              </select>
+            </div>
+
+            <div class="flex items-center pt-5">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="practice-reversed-toggle" checked class="sr-only peer">
+                <div class="w-9 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-mystic-gold relative"></div>
+                <span class="ml-2 text-xs text-gray-300">逆位置を採用</span>
+              </label>
+            </div>
+          </div>
+
+          <button onclick="drawPracticeCards()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-mystic-gold via-amber-400 to-mystic-gold text-mystic-950 font-bold text-sm shadow-lg shadow-mystic-gold/20 hover:scale-[1.02] active:scale-95 transition flex items-center justify-center space-x-2">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>シャッフルしてカードを引く</span>
+          </button>
+        </div>
+
+        <!-- 展開されたカードと意味表示エリア -->
+        <div id="practice-cards-stage" class="space-y-4">
+          <div class="text-center py-12 bg-mystic-900/40 rounded-2xl border border-dashed border-mystic-gold/30 text-gray-400">
+            <i class="fa-solid fa-wand-magic-sparkles text-3xl text-mystic-gold mb-3 block"></i>
+            <p class="text-sm">上の「シャッフルしてカードを引く」ボタンを押すと、ここにカードが展開されます。</p>
+          </div>
+        </div>
+
+        <!-- リーディングメモ入力＆保存エリア -->
+        <div class="tarot-card-frame rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-lg font-bold text-mystic-goldLight"><i class="fa-solid fa-feather-pointed mr-2 text-mystic-gold"></i>リーディング実践メモ（自動保存対応）</h3>
+            <span id="memo-save-status" class="text-xs text-emerald-400 opacity-0 transition-opacity">保存しました！</span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="text" id="memo-question-input" placeholder="占ったテーマ・質問（例：来月の仕事運について）" class="md:col-span-2 bg-mystic-950 border border-mystic-gold/30 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-mystic-gold">
+            <button onclick="saveReadingMemo()" class="bg-mystic-purple hover:bg-purple-600 text-white font-bold text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>現在の展開とメモを保存</span>
+            </button>
+          </div>
+          
+          <textarea id="memo-content-input" rows="4" placeholder="カードから受け取ったインスピレーションや、自分なりの解釈を自由に書き留めましょう..." class="w-full bg-mystic-950 border border-mystic-gold/30 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-mystic-gold leading-relaxed"></textarea>
+        </div>
+
+        <!-- 保存済みメモ履歴一覧 -->
+        <div class="space-y-3">
+          <h3 class="font-serif text-base font-bold text-gray-300 flex items-center justify-between">
+            <span><i class="fa-solid fa-book-bookmark mr-2 text-mystic-gold"></i>保存されたリーディング記録</span>
+            <span id="saved-memos-count" class="text-xs text-gray-400">0 件</span>
+          </h3>
+          <div id="saved-memos-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- JSでローカルストレージから描画 -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. タロット辞書（リアルタイム高速検索）
+           ========================================================= -->
+      <section id="tab-dictionary" class="tab-content hidden space-y-6">
+        <div class="border-b border-mystic-gold/30 pb-4">
+          <span class="text-xs font-cinzel tracking-widest text-mystic-gold uppercase">Chapter 09</span>
+          <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1">一瞬で引けるタロット辞書（全78枚対応）</h2>
+          <p class="text-gray-400 text-sm mt-1">カード名、番号、キーワード（例：「恋愛」「変化」「愚者」「カップ」「執着」）を入力すると瞬時に絞り込みます。</p>
+        </div>
+
+        <!-- 検索バー -->
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <i class="fa-solid fa-magnifying-glass text-mystic-gold"></i>
+          </div>
+          <input type="text" id="dictionary-search-input" oninput="searchDictionary()" placeholder="カード名やキーワードを入力（例：太陽、ソードの3、新しい始まり、停滞...）" class="w-full bg-mystic-900 border-2 border-mystic-gold/40 focus:border-mystic-gold rounded-2xl pl-12 pr-12 py-4 text-base text-white placeholder-gray-500 shadow-xl focus:outline-none transition">
+          <button onclick="clearDictionarySearch()" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-white">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+
+        <!-- クイック検索タグ -->
+        <div class="flex flex-wrap gap-2 items-center text-xs">
+          <span class="text-gray-400">よく調べるタグ:</span>
+          <button onclick="setDictTag('恋愛')" class="px-2.5 py-1 rounded-full bg-mystic-800 hover:bg-mystic-700 text-mystic-goldLight border border-mystic-gold/20">#恋愛</button>
+          <button onclick="setDictTag('仕事')" class="px-2.5 py-1 rounded-full bg-mystic-800 hover:bg-mystic-700 text-mystic-goldLight border border-mystic-gold/20">#仕事</button>
+          <button onclick="setDictTag('転機')" class="px-2.5 py-1 rounded-full bg-mystic-800 hover:bg-mystic-700 text-mystic-goldLight border border-mystic-gold/20">#転機</button>
+          <button onclick="setDictTag('成功')" class="px-2.5 py-1 rounded-full bg-mystic-800 hover:bg-mystic-700 text-mystic-goldLight border border-mystic-gold/20">#成功</button>
+          <button onclick="setDictTag('不安')" class="px-2.5 py-1 rounded-full bg-mystic-800 hover:bg-mystic-700 text-mystic-goldLight border border-mystic-gold/20">#不安</button>
+          <button onclick="setDictTag('大アルカナ')" class="px-2.5 py-1 rounded-full bg-mystic-800 hover:bg-mystic-700 text-mystic-goldLight border border-mystic-gold/20">#大アルカナ</button>
+        </div>
+
+        <div class="text-xs text-gray-400" id="dictionary-result-count">全 78 枚を表示中</div>
+
+        <!-- 辞書検索結果一覧 -->
+        <div id="dictionary-results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- JS生成 -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       モーダル1：カード詳細＆画像アップロードモーダル
+       ========================================================= -->
+  <div id="card-detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-mystic-900 border border-mystic-gold/50 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl">
+      <button onclick="closeCardModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-mystic-800 text-gray-300 hover:text-white flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modal-card-content" class="space-y-6">
+        <!-- JSで詳細を挿入 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       モーダル2：カード画像一括管理・バックアップモーダル
+       ========================================================= -->
+  <div id="image-manager-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-mystic-900 border border-mystic-gold/50 rounded-2xl max-w-xl w-full p-6 relative shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b border-mystic-gold/20 pb-3">
+        <h3 class="font-serif text-lg font-bold text-mystic-goldLight"><i class="fa-regular fa-images mr-2 text-mystic-gold"></i>カード画像の管理について</h3>
+        <button onclick="closeImageManagerModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <p class="text-sm text-gray-300 leading-relaxed">
+        大アルカナ22枚（およびスプレッド解説）には、お手持ちのタロットカード画像やオリジナルイラストを自由に登録できます。<br>
+        登録した画像はブラウザ（ローカルストレージ）に自動保存されます。
+      </p>
+      <div class="bg-mystic-950 p-4 rounded-xl text-xs text-gray-300 space-y-2 border border-mystic-gold/20">
+        <p class="font-bold text-mystic-gold"><i class="fa-solid fa-circle-info mr-1"></i>画像の登録方法：</p>
+        <p>1. 「3. 大アルカナ22枚の説明」から設定したいカードをクリック</p>
+        <p>2. 詳細画面の「画像ファイルを選択」からスマホ・PCの画像を選択（または画像URLを入力）</p>
+        <p>3. 自動的にリサイズ・圧縮されてアプリ全体に反映されます！</p>
+      </div>
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="resetAllCustomImages()" class="px-4 py-2 rounded-lg bg-red-900/40 hover:bg-red-900/70 text-red-300 text-xs border border-red-500/30 transition">
+          登録した全画像をリセット
+        </button>
+        <button onclick="closeImageManagerModal()" class="px-5 py-2 rounded-lg bg-mystic-gold text-mystic-950 font-bold text-xs">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知用 -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 bg-mystic-800 border border-mystic-gold text-mystic-goldLight px-4 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 text-sm flex items-center space-x-2">
+    <i class="fa-solid fa-sparkles text-mystic-gold"></i>
+    <span id="toast-message">通知メッセージ</span>
+  </div>
+
+  <!-- =========================================================
+       JavaScript データ＆ロジック
+       ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. 大アルカナ22枚データ（0〜21）
+    // ---------------------------------------------------------
+    const MAJOR_ARCANA = [
+      {
+        id: 'major_0', number: 0, roman: '0', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '愚者', en: 'THE FOOL', fullName: '0. 愚者（The Fool）',
+        symbol: '崖っぷちを恐れずに歩く若者、白い犬、小さな荷物、昇る太陽。無限の可能性と純粋な好奇心、枠にとらわれない自由な魂を象徴します。',
+        uprightKeywords: ['自由', '冒険', '無限の可能性', '純粋', '直感', '新たな始まり'],
+        uprightMeaning: '常識や過去の経験にとらわれず、新しい世界へ一歩踏み出すタイミングです。直感を信じて軽やかに行動することで、思いがけない幸運や新しい道が開けます。',
+        reversedKeywords: ['無計画', '軽率', '逃避', '不安定', '空回り'],
+        reversedMeaning: '計画性のなさや気まぐれからトラブルを招く暗示。現実から目を背けていたり、無責任な行動になっていないか立ち止まって確認しましょう。'
+      },
+      {
+        id: 'major_1', number: 1, roman: 'I', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '魔術師', en: 'THE MAGICIAN', fullName: 'I. 魔術師（The Magician）',
+        symbol: '頭上の無限大（∞）マーク、机の上の四大元素（棒・杯・剣・金貨）、天と地を指すポーズ。創造力と意志の力で現実を生み出す力を象徴します。',
+        uprightKeywords: ['創造', 'スタート', '自信', 'スキル', 'コミュニケーション', '意志力'],
+        uprightMeaning: '何かを始めるための道具や才能はすでにすべて揃っています。自分のアイデアや技術に自信を持ち、積極的に行動を起こすことで望む現実を創り出せます。',
+        reversedKeywords: ['準備不足', '消極的', '詐欺・口先だけ', 'スランプ', '迷い'],
+        reversedMeaning: '自信喪失や準備不足により、なかなか行動に移せない状態です。あるいは口先だけで中身が伴わない言動や、騙し・誤魔化しに注意が必要です。'
+      },
+      {
+        id: 'major_2', number: 2, roman: 'II', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '女教皇', en: 'THE HIGH PRIESTESS', fullName: 'II. 女教皇（The High Priestess）',
+        symbol: '白と黒の二本の柱（BとJ）、手に持つ律法の書（TORA）、足元の三日月。静寂の中の深い知性、直感力、神秘的な洞察を象徴します。',
+        uprightKeywords: ['直感', '知性', '静観', '神秘', '冷静', '精神性'],
+        uprightMeaning: '感情に流されず、冷静な観察眼と鋭い直感で物事の本質を見抜くときです。今は無理に動くよりも、静かに学び、内面の声に耳を傾けることが大切です。',
+        reversedKeywords: ['神経質', '批判的', '感情の抑圧', '閉鎖的', 'ヒステリー'],
+        reversedMeaning: '完璧主義や神経質になりすぎて、周囲に対して批判的になったり心を閉ざしたりしています。頭で考えすぎず、少し肩の力を抜きましょう。'
+      },
+      {
+        id: 'major_3', number: 3, roman: 'III', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '女帝', en: 'THE EMPRESS', fullName: 'III. 女帝（The Empress）',
+        symbol: '豊かな麦畑、12の星の冠、金星のシンボル、ゆったりとしたドレス。母性愛、豊穣、美しさ、受け取る喜び、繁栄を象徴します。',
+        uprightKeywords: ['豊かさ', '愛情', '繁栄', '母性', '美と芸術', '実り'],
+        uprightMeaning: '愛と豊かさに満たされる幸せな時期です。人間関係や恋愛の進展、創造的な活動の実り、物質的な恵みなど、喜びを素直に受け取ることができます。',
+        reversedKeywords: ['過保護', '浪費', '怠惰', '嫉妬', '感情の乱れ'],
+        reversedMeaning: '甘やかしすぎや過干渉、あるいは贅沢・浪費に傾きやすいサインです。見返りを求める愛情や、感情的な不満が溜まっていないか見直しましょう。'
+      },
+      {
+        id: 'major_4', number: 4, roman: 'IV', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '皇帝', en: 'THE EMPEROR', fullName: 'IV. 皇帝（The Emperor）',
+        symbol: '4頭の雄羊が彫られた石の玉座、赤い衣と鎧、アンクの杖。社会的な秩序、リーダーシップ、責任感、揺るぎない実行力を象徴します。',
+        uprightKeywords: ['統率力', '責任感', '安定', '実行力', '父性', '達成'],
+        uprightMeaning: '強い意志と論理的な計画によって目標を達成する力があります。リーダーシップを発揮し、責任を持って物事を最後までやり遂げることで大きな信頼と安定を得られます。',
+        reversedKeywords: ['独裁的', '頑固', '横暴', '無責任', '自信過剰'],
+        reversedMeaning: '自分の意見を押し通そうとする頑固さや、支配的な態度が周囲との摩擦を生む暗示。逆に、プレッシャーに負けて責任を放棄したくなる場合もあります。'
+      },
+      {
+        id: 'major_5', number: 5, roman: 'V', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '教皇', en: 'THE HIEROPHANT', fullName: 'V. 教皇（The Hierophant）',
+        symbol: '三重の冠、交差する二本の鍵、祝福を授ける手、二人の修道士。伝統、道徳、精神的な教え、信頼できる助言者、社会規範を象徴します。',
+        uprightKeywords: ['伝統', '信頼', '助言', '道徳', '精神的指導', '誠実'],
+        uprightMeaning: 'ルールや伝統を重んじ、誠実な態度で物事に取り組むことで周囲からの厚い信頼を得られます。経験豊富な師や先輩からのアドバイスに耳を傾けると良い導きが得られます。',
+        reversedKeywords: ['形式主義', '融通が利かない', '押し付け', '不信感', '孤立'],
+        reversedMeaning: '古い価値観や世間体に縛られすぎて身動きが取れなくなっています。あるいは周囲への不信感から、せっかくの良き助言を素直に受け入れられない状態です。'
+      },
+      {
+        id: 'major_6', number: 6, roman: 'VI', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '恋人', en: 'THE LOVERS', fullName: 'VI. 恋人（The Lovers）',
+        symbol: '祝福する大天使ラファエル、見つめ合う男女、知恵の木と生命の木。愛と調和、心からの共鳴、そして人生における重要な選択を象徴します。',
+        uprightKeywords: ['愛と調和', '選択', '共鳴', 'パートナーシップ', 'ときめき'],
+        uprightMeaning: '心が惹かれるものとの出会いや、深い絆で結ばれる人間関係を示します。また、自分の価値観に照らし合わせて「本当に望む道」を選択する重要な分岐点でもあります。',
+        reversedKeywords: ['優柔不断', '誘惑', '不一致', '関係の不和', '誤った選択'],
+        reversedMeaning: '目先の快楽や誘惑に流されたり、優柔不断になって決断を先延ばしにしたりしています。相手との価値観のズレやコミュニケーション不足にも注意が必要です。'
+      },
+      {
+        id: 'major_7', number: 7, roman: 'VII', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '戦車', en: 'THE CHARIOT', fullName: 'VII. 戦車（The Chariot）',
+        symbol: '白と黒のスフィンクスが引く戦車、星の天蓋、鎧をまとった若き王。相反する感情を制御し、目標に向かって突き進む勝利のエネルギーを象徴します。',
+        uprightKeywords: ['勝利', '前進', '行動力', '克服', 'スピード', '自己制御'],
+        uprightMeaning: '迷いを振り切り、強い意志でゴールへと突き進むときです。困難やライバルが現れても、持ち前の行動力と集中力で打ち勝ち、スピーディに成功を掴み取れます。',
+        reversedKeywords: ['暴走', '挫折', '焦り', '空回り', 'コントロール不能'],
+        reversedMeaning: '焦りから感情が暴走したり、方向性を見失って空回りしたりしています。無理に突き進む前に一度ブレーキをかけ、感情と目標のバランスを整えましょう。'
+      },
+      {
+        id: 'major_8', number: 8, roman: 'VIII', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '力', en: 'STRENGTH', fullName: 'VIII. 力（Strength）',
+        symbol: 'ライオンの口を優しく押さえる白い衣の女性、頭上の無限大マーク。力ずくではなく、愛と忍耐、強い精神力で本能を手なずける真の強さを象徴します。',
+        uprightKeywords: ['忍耐', '内なる強さ', '包容力', '勇気', '優しさ', '克服'],
+        uprightMeaning: '強引な手段ではなく、粘り強い忍耐力と優しい包容力によって困難な状況を乗り越えられます。自分自身の弱さや恐れを受け入れることで、真の強さが発揮されます。',
+        reversedKeywords: ['自信喪失', '無気力', '感情的', '甘え', '力任せ'],
+        reversedMeaning: '困難を前にして弱気になったり、忍耐力が続かず投げ出したくなったりしています。逆に、感情を抑えきれず攻撃的・力任せになってしまうことへの警告でもあります。'
+      },
+      {
+        id: 'major_9', number: 9, roman: 'IX', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '隠者', en: 'THE HERMIT', fullName: 'IX. 隠者（The Hermit）',
+        symbol: '雪山の頂に立つ老人、六芒星が輝くランタン、長い杖。喧騒から離れて内面を深く探求し、真理の光を見出す賢者の姿勢を象徴します。',
+        uprightKeywords: ['内省', '探求', '知恵', '静寂', '精神的成長', '導き'],
+        uprightMeaning: '外の世界の評価や騒がしさから離れ、一人静かに自分の心と向き合う時間が必要です。深く思索し本質を探求することで、あなただけの確かな答えが見つかります。',
+        reversedKeywords: ['孤独感', '閉鎖的', '現実逃避', '疑心暗鬼', '偏屈'],
+        reversedMeaning: '自分の殻に閉じこもりすぎて孤独を深めたり、周囲の意見を拒絶して偏屈になったりしています。一人で抱え込まず、少しずつ外の世界に心を開きましょう。'
+      },
+      {
+        id: 'major_10', number: 10, roman: 'X', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '運命の輪', en: 'WHEEL OF FORTUNE', fullName: 'X. 運命の輪（Wheel of Fortune）',
+        symbol: '回転する車輪、四隅の翼を持つ生き物（四大元素）、スフィンクスと蛇。予測不能な運命の転機、チャンスの到来、時の流れと循環を象徴します。',
+        uprightKeywords: ['転機', 'チャンス', '運命の流れ', '好転', '幸運', '変化'],
+        uprightMeaning: '運命の歯車が大きく回り出し、状況が一気に好転するチャンスが訪れます。偶然の出会いや予期せぬ出来事の中に幸運の鍵が隠されているため、流れに身を任せて波に乗りましょう。',
+        reversedKeywords: ['タイミングのズレ', '停滞', '悪化', 'すれ違い', '変化への抵抗'],
+        reversedMeaning: 'タイミングが噛み合わず、物事が思うように進まない時期です。焦って無理に動かそうとせず、次の好機が巡ってくるまで現状維持と準備に徹するのが賢明です。'
+      },
+      {
+        id: 'major_11', number: 11, roman: 'XI', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '正義', en: 'JUSTICE', fullName: 'XI. 正義（Justice）',
+        symbol: '右手の両刃の剣、左手の天秤、紫の幕の前の裁判官。感情に左右されない公平な判断、因果応報、誠実さとバランスの重要性を象徴します。',
+        uprightKeywords: ['公平', 'バランス', '正当な評価', '決断', '誠実', '因果応報'],
+        uprightMeaning: 'これまでの努力や行いに見合った正当な結果がもたらされます。感情を交えず客観的・論理的に物事を判断することで、公平で納得のいく解決や契約が成立します。',
+        reversedKeywords: ['不公平', '偏見', '優柔不断', '不正', 'アンバランス'],
+        reversedMeaning: '主観や偏見に囚われて正しい判断ができなくなっています。あるいは不公平な扱いを受けたり、公私のバランスが崩れたりしているため、冷静な見直しが必要です。'
+      },
+      {
+        id: 'major_12', number: 12, roman: 'XII', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '吊るされた男', en: 'THE HANGED MAN', fullName: 'XII. 吊るされた男（The Hanged Man）',
+        symbol: 'T字の木に逆さに吊るされながらも穏やかな表情の青年、輝く頭光。試練や停滞を受け入れることで視点を変え、新たな悟りを得る状態を象徴します。',
+        uprightKeywords: ['試練', '視点の転換', '忍耐', '自己犠牲', '受け入れ', '静観'],
+        uprightMeaning: '今は身動きが取れずもどかしく感じるかもしれませんが、この停滞には深い意味があります。視点を180度変えて現状を受け入れることで、大きな気づきと精神的成長が得られます。',
+        reversedKeywords: ['徒労', '執着', '報われない努力', '投げやり', '視野狭窄'],
+        reversedMeaning: '報われない状況に執着して無駄な苦労を続けていたり、逆に我慢の限界が来て投げやりになったりしています。何を手放すべきか見極める時期です。'
+      },
+      {
+        id: 'major_13', number: 13, roman: 'XIII', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '死神', en: 'DEATH', fullName: 'XIII. 死神（Death）',
+        symbol: '白い馬に乗る黒い鎧の骸骨、薔薇の旗、地平線から昇る太陽。一つのサイクルの完全な終焉と、そこから始まる新しい再生を象徴します。',
+        uprightKeywords: ['終焉と再生', '手放し', '劇的な変化', '区切り', '再スタート'],
+        uprightMeaning: 'これまでの関係や状況が終わりを迎え、まったく新しいステージへと生まれ変わる転換期です。過去への執着を手放すことで、夜明けとともに新しい光が差し込みます。',
+        reversedKeywords: ['未練', '変化への恐れ', '停滞', '腐れ縁', '再生の遅れ'],
+        reversedMeaning: '終わらせるべきことに未練を残し、変化を恐れてしがみついています。過去を手放す勇気を持たなければ、新しい幸運が入ってくるスペースが生まれません。'
+      },
+      {
+        id: 'major_14', number: 14, roman: 'XIV', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '節制', en: 'TEMPERANCE', fullName: 'XIV. 節制（Temperance）',
+        symbol: '二つの杯の水を混ぜ合わせる大天使、片足を水・片足を地につける姿、太陽の道。異なる要素の調和、穏やかな循環、中庸と癒やしを象徴します。',
+        uprightKeywords: ['調和', 'バランス', '循環', '穏やかさ', '節度', '融合'],
+        uprightMeaning: '異なる意見や環境がスムーズに混ざり合い、心地よい調和が生まれます。極端に走らず自然体で過ごすことで、心身のバランスが整い、物事が順調に進展します。',
+        reversedKeywords: ['不調和', '極端', '浪費', '生活の乱れ', 'コミュニケーション不足'],
+        reversedMeaning: '感情や生活リズムのバランスが崩れ、極端な行動に走りやすい状態です。無理を重ねたり、相手と噛み合わなかったりするときは、一度ペースを落としましょう。'
+      },
+      {
+        id: 'major_15', number: 15, roman: 'XV', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '悪魔', en: 'THE DEVIL', fullName: 'XV. 悪魔（The Devil）',
+        symbol: '逆五芒星を掲げる悪魔バフォメット、ゆるい鎖で繋がれた男女。欲望への執着、依存心、心の弱さが生み出す束縛を象徴します。',
+        uprightKeywords: ['執着', '誘惑', '依存', '束縛', '欲望', '快楽'],
+        uprightMeaning: '甘い誘惑や物質的な欲望、あるいは特定の人間関係に強く執着し、身動きが取れなくなっています。しかしその鎖はゆるく、自分の意志次第でいつでも外すことができます。',
+        reversedKeywords: ['解放', '覚醒', '執着からの脱却', '悪習慣の改善', 'リセット'],
+        reversedMeaning: '自分を縛り付けていた依存心や悪習慣、腐れ縁からようやく解放される兆しです。自分の弱さと向き合い、健全な生き方を取り戻すことができます。'
+      },
+      {
+        id: 'major_16', number: 16, roman: 'XVI', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '塔', en: 'THE TOWER', fullName: 'XVI. 塔（The Tower）',
+        symbol: '雷に打たれて崩壊する高い塔、吹き飛ばされる王冠、落下する人々。偽りの価値観や脆い土台の突然の崩壊と、そこからの解放を象徴します。',
+        uprightKeywords: ['衝撃', '崩壊', 'アクシデント', '価値観の激変', '解放'],
+        uprightMeaning: '予想外の出来事や衝撃的な真実によって、これまでの前提や計画が根底から覆される暗示です。一時的なショックは大きくても、誤った土台が壊れることで本当の再生が始まります。',
+        reversedKeywords: ['緊迫状態', '崩壊の予兆', 'ダメージの軽減', '頑固さ', '変化への抵抗'],
+        reversedMeaning: '破綻寸前の状態を無理やり維持しようとして強いストレスを抱えています。あるいは最悪の事態は免れつつも、根本的な問題解決が先送りになっている状態です。'
+      },
+      {
+        id: 'major_17', number: 17, roman: 'XVII', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '星', en: 'THE STAR', fullName: 'XVII. 星（The Star）',
+        symbol: '夜空に輝く大きな八芒星と7つの星、泉と大地に水を注ぐ裸の女性。試練の後に訪れる希望の光、インスピレーション、純粋な癒やしを象徴します。',
+        uprightKeywords: ['希望', '癒やし', 'インスピレーション', '憧れ', '純粋さ', '明るい見通し'],
+        uprightMeaning: '暗い夜空に希望の星が輝き始めました。心身の傷が癒やされ、未来に対する明るいビジョンと創造的なインスピレーションが湧き上がってくる素晴らしい時期です。',
+        reversedKeywords: ['失望', '高望み', '無気力', '現実離れ', '悲観'],
+        reversedMeaning: '理想が高すぎて現実とのギャップに失望したり、自信を失って悲観的になったりしています。遠くの星ばかり見ず、まずは足元の小さな一歩を大切にしましょう。'
+      },
+      {
+        id: 'major_18', number: 18, roman: 'XVIII', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '月', en: 'THE MOON', fullName: 'XVIII. 月（The Moon）',
+        symbol: '夜空に浮かぶ不安定な月、吠える犬と狼、水辺から這い上がるザリガニ。先が見えない不安、潜在意識の揺らぎ、幻想や迷いを象徴します。',
+        uprightKeywords: ['不安', '迷い', '曖昧さ', '潜在意識', '幻想', '隠された真実'],
+        uprightMeaning: '霧がかかったように先行きが見えず、漠然とした不安や疑心暗鬼に陥りやすい時期です。今は無理に結論を出そうとせず、心の揺れを静かに観察しましょう。',
+        reversedKeywords: ['霧が晴れる', '不安の解消', '真実の発覚', '現実直視', '回復'],
+        reversedMeaning: 'これまで隠されていた真実が明らかになり、漠然とした不安や迷いから少しずつ抜け出せます。夜明けは近く、冷静さを取り戻すことができます。'
+      },
+      {
+        id: 'major_19', number: 19, roman: 'XIX', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '太陽', en: 'THE SUN', fullName: 'XIX. 太陽（The Sun）',
+        symbol: '眩しく輝く太陽、白馬に乗る無邪気な子供、咲き誇るひまわり。圧倒的な生命力、祝福、成功、曇りのない喜びを象徴します。',
+        uprightKeywords: ['成功', '喜び', '祝福', 'エネルギー', '無邪気', '明るい未来'],
+        uprightMeaning: 'タロットの中で最も明るくポジティブなカードの一つです。努力が実を結び、周囲からも祝福される大きな成功と幸福が訪れます。自分らしく堂々と輝きましましょう。',
+        reversedKeywords: ['エネルギー不足', '延期', '空元気', 'わがまま', '陰り'],
+        reversedMeaning: '本来の輝きが雲に隠れ、少し疲れや気力不足を感じています。あるいは子供っぽい自己中心的な態度に注意が必要ですが、本質的な運気は良好です。'
+      },
+      {
+        id: 'major_20', number: 20, roman: 'XX', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '審判', en: 'JUDGEMENT', fullName: 'XX. 審判（Judgement）',
+        symbol: 'ラッパを吹く大天使ガブリエル、棺から甦る人々。過去の努力が報われる覚醒の瞬間、復活、決断と新しい使命への目覚めを象徴します。',
+        uprightKeywords: ['復活', '覚醒', '報われる', '決断', '再会', '朗報'],
+        uprightMeaning: 'これまでの積み重ねが正当に評価され、素晴らしい知らせや再起のチャンスが訪れます。過去の迷いを断ち切り、新しい自分へと生まれ変わる決断のときです。',
+        reversedKeywords: ['後悔', '踏み出せない', '過去への執着', 'チャンスを逃す', '優柔不断'],
+        reversedMeaning: '過去の失敗や後悔に囚われて、せっかくのチャンスに踏み出せずにいます。過去を許し、今この瞬間から再スタートする決意を持ちましょう。'
+      },
+      {
+        id: 'major_21', number: 21, roman: 'XXI', arcana: 'major', arcanaLabel: '大アルカナ',
+        name: '世界', en: 'THE WORLD', fullName: 'XXI. 世界（The World）',
+        symbol: '月桂樹のリースの中で舞う人物、四隅の四大元素の象徴。愚者の旅の終着点であり、完全なる達成、調和、統合、ハッピーエンドを象徴します。',
+        uprightKeywords: ['完成', '達成', '統合', 'ハッピーエンド', '調和', '次のステージ'],
+        uprightMeaning: '一つの大きな目標や物語が見事に完成し、最高の満足感と調和を味わうことができます。すべてが理想的な形で結びつき、次の新しい世界へと羽ばたく準備が整いました。',
+        reversedKeywords: ['未完成', '中途半端', 'スランプ', '妥協', 'あと一歩'],
+        reversedMeaning: 'ゴール目前で気が緩んだり、詰めの甘さから完全な達成まであと一歩届かなかったりしています。最後まで気を抜かず仕上げることで完璧な結果に繋がります。'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. 小アルカナ56枚データ（4スート × 14枚）
+    // ---------------------------------------------------------
+    const SUIT_INFO = {
+      wands: {
+        name: 'ワンド（棒）', en: 'Wands', element: '火（Fire）',
+        color: 'text-red-400', badgeBg: 'bg-red-500/20 text-red-300',
+        desc: '【火のエレメント】情熱、直感、行動力、創造性、仕事への意欲、成長のエネルギーを表します。物事を推し進める原動力となるスートです。'
+      },
+      cups: {
+        name: 'カップ（聖杯）', en: 'Cups', element: '水（Water）',
+        color: 'text-blue-400', badgeBg: 'bg-blue-500/20 text-blue-300',
+        desc: '【水のエレメント】感情、愛情、共感、人間関係、芸術的感性、心のつながりを表します。目に見えない心の動きを映し出すスートです。'
+      },
+      swords: {
+        name: 'ソード（剣）', en: 'Swords', element: '風（Air）',
+        color: 'text-cyan-300', badgeBg: 'bg-cyan-500/20 text-cyan-200',
+        desc: '【風のエレメント】知性、論理、言葉、決断、試練、葛藤、真実を見抜く力を表します。思考の鋭さと乗り越えるべき課題を示すスートです。'
+      },
+      pentacles: {
+        name: 'ペンタクル（金貨）', en: 'Pentacles', element: '地（Earth）',
+        color: 'text-emerald-400', badgeBg: 'bg-emerald-500/20 text-emerald-300',
+        desc: '【地のエレメント】物質、金銭、健康、現実的な成果、仕事の評価、地道な努力と安定を表します。目に見える確かな形を示すスートです。'
+      }
+    };
+
+    const MINOR_RAW = [
+      // Wands
+      ['wands', 'A', 'ワンドのエース', '雲から伸びる手が握る芽吹いた棒。純粋な情熱の点火。', ['情熱の芽生え', '創造力', '新たな挑戦', '直感'], '新しいプロジェクトや情熱を注げる対象との出会い。勢いよくスタートを切る好機です。', ['空回り', 'やる気の空転', '延期', '焦り'], '意欲はあるものの方向性が定まらず空回りしがち。準備を整えてから動きましょう。'],
+      ['wands', '2', 'ワンドの2', '地球儀を手に城壁から海を見渡す人物。成功の先のさらなる野心。', ['計画', '野心', '次のステップ', '視野の拡大'], '一つの成果を手にした上で、さらに広い世界へ踏み出すための戦略を練るときです。', ['迷い', '計画倒れ', '現状維持', '不安'], '未知の世界へ踏み出すことに迷いが生じ、現状に留まろうとしています。'],
+      ['wands', '3', 'ワンドの3', '丘の上から船出を見守る人物。計画の実現と協力者の到来。', ['進展', '展望', '協力', '拡大'], 'これまでの努力が実り始め、ビジネスや人間関係が大きく広がっていく明るい見通しです。', ['遅延', '見通しの甘さ', '連携不足', '停滞'], '期待していた連絡や成果が遅れたり、周囲との連携がうまく取れなかったりする暗示。'],
+      ['wands', '4', 'ワンドの4', '花輪で飾られた4本の棒の下で喜ぶ人々。安心と祝福の空間。', ['祝福', '安定', '歓迎', '安らぎ'], '努力が報われ、仲間や家族と喜びを分かち合える平和で安定した状況が訪れます。', ['不安定', '小さな不満', '計画の遅れ', '孤立感'], '表面上は穏やかでも、心のどこかに落ち着かなさや物足りなさを感じています。'],
+      ['wands', '5', 'ワンドの5', '5人の若者が棒を振り上げて競い合う姿。切磋琢磨と意見の衝突。', ['競争', '議論', '切磋琢磨', '活気'], '意見のぶつかり合いやライバルとの競争を通じて、お互いを高め合うエネルギッシュな時期。', ['泥沼化', '無駄な争い', 'ストレス', '協調性の欠如'], '建設的な議論ではなく、感情的な対立や無駄な小競り合いにエネルギーを消耗しています。'],
+      ['wands', '6', 'ワンドの6', '月桂冠を掲げ白馬で凱旋する勝者。周囲からの称賛と勝利。', ['勝利', '称賛', '自信', '達成感'], '努力が認められ、周囲からの拍手と支持を集める誇らしい成功を収めます。', ['慢心', '評価の遅れ', 'プライド', '一時的な挫折'], '周囲の期待に応えられず自信を失うか、逆に傲慢になって反感を買う恐れがあります。'],
+      ['wands', '7', 'ワンドの7', '高台から6本の棒に立ち向かう人物。有利な立場での防衛と奮闘。', ['勇気', '防衛', '信念を貫く', '優位性'], 'プレッシャーや反対意見に負けず、自分の信念や立場を堂々と守り抜くことができます。', ['圧倒される', '弱気', '孤軍奮闘', '限界'], '次々と押し寄せる課題に圧倒され、一人で抱え込むことに限界を感じています。'],
+      ['wands', '8', 'ワンドの8', '空を一直線に飛ぶ8本の棒。急展開とスピード感ある出来事。', ['急展開', 'スピード', '吉報', '行動'], '停滞していた物事が一気に動き出します。チャンスを逃さず素早く反応しましょう。', ['焦り', 'すれ違い', '早とちり', '遅延'], '物事が急すぎて対応が追いつかない、あるいは焦って早とちりしやすい状態です。'],
+      ['wands', '9', 'ワンドの9', '包帯を巻きながらも棒を握り警戒する兵士。最後の踏ん張り。', ['忍耐', '警戒心', '粘り強さ', '防衛'], 'これまでの経験から慎重になりつつも、ゴール直前まで粘り強く耐え抜く強さがあります。', ['疲労困憊', '疑心暗鬼', '頑固', '燃え尽き'], '警戒心が強すぎて心を閉ざし、心身の疲労がピークに達しています。休息が必要です。'],
+      ['wands', '10', 'ワンドの10', '10本の棒を一人で抱えて歩く人物。過剰な責任と重圧。', ['重責', '抱え込み', '努力の限界', '使命感'], '多くの仕事や責任を一人で背負い込んでいます。ゴールは近いので、人に頼ることも覚えましょう。', ['限界突破', '手放す', '挫折', '解放'], '抱えきれない荷物をようやく降ろすとき。不要な責任を手放して身軽になりましょう。'],
+      ['wands', 'Page', 'ワンドのペイジ', '棒を見つめる情熱的な若者。新しいアイデアと冒険の知らせ。', ['好奇心', '吉報', '純粋な情熱', '挑戦'], 'ワクワクするような新しいアイデアや知らせが舞い込み、素直な気持ちで挑戦できます。', ['飽きっぽい', '未熟', '悪い知らせ', '無計画'], '熱しやすく冷めやすい状態。思いつきだけで動くと中途半端に終わりがちです。'],
+      ['wands', 'Knight', 'ワンドのナイト', '燃えるような馬で駆ける騎士。情熱的でスピーディな行動力。', ['行動力', '情熱', '冒険心', 'スピード'], '迷わず行動に移す圧倒的なエネルギーで、状況を力強く切り開いていきます。', ['衝動的', '無鉄砲', '短気', '落ち着きがない'], '後先考えずに突っ走ってしまい、周囲を振り回したりトラブルを招いたりする暗示。'],
+      ['wands', 'Queen', 'ワンドのクイーン', 'ひまわりと黒猫を伴う女王。明るく魅力的で自立した存在感。', ['魅力', '自信', '情熱的', '社交性'], '明るさと温かさで周囲を惹きつけるカリスマ性を発揮し、自分らしく輝けます。', ['嫉妬深い', '感情的', '支配的', '自信喪失'], '周囲の目が気になり嫉妬心を抱いたり、感情の起伏が激しくなったりしています。'],
+      ['wands', 'King', 'ワンドのキング', 'サラマンダーの玉座に座る王。ビジョンを持つ頼もしい指導者。', ['リーダーシップ', '決断力', 'カリスマ', '寛大'], '大きなビジョンと情熱で周囲を導く頼もしい存在として、物事を成功へ導きます。', ['独善的', '短気', '押し付け', '高圧的'], '自分のやり方を強引に押し付け、周囲の意見を聞かなくなる傾向に注意しましょう。'],
+
+      // Cups
+      ['cups', 'A', 'カップのエース', '水があふれる聖杯と鳩。愛と感情の純粋な始まり。', ['愛の始まり', '喜び', '直感', '心の充足'], '新しい恋や深い友情、心が震えるような感動と愛に満ちた出来事が始まります。', ['感情の停滞', '失恋', '心の乾き', 'すれ違い'], '素直に愛を受け取れず、心が閉じてしまったり感情が空回りしたりしています。'],
+      ['cups', '2', 'カップの2', '杯を交わす男女とヘルメスの杖。相思相愛と対等なパートナーシップ。', ['相思相愛', '調和', '契約・提携', '共感'], 'お互いの心が通じ合い、信頼と愛情で結ばれる素晴らしい関係性が築けます。', ['不和', '誤解', 'バランスの崩壊', '別れ'], '気持ちのすれ違いや誤解が生じ、対等な関係が保てなくなっています。'],
+      ['cups', '3', 'カップの3', '杯を掲げて踊る3人の女性。仲間との祝福と楽しい交流。', ['祝福', '友情', '楽しい時間', '分かち合い'], '気の合う仲間や友人と楽しい時間を過ごし、喜びを分かち合う賑やかな幸運期です。', ['羽目を外しすぎ', '噂話', '三角関係', '孤立'], '遊びすぎや軽はずみな言動によるトラブル、あるいはグループ内での疎外感に注意。'],
+      ['cups', '4', 'カップの4', '木の下で腕を組み、差し出された杯に気づかない青年。倦怠感と内省。', ['倦怠感', 'マンネリ', '内省', '不満'], '現状に退屈や不満を感じて心を閉ざしているため、すぐそばにある新しい好機を見落としています。', ['気づき', '再始動', '意欲の回復', '新しい視点'], 'マンネリから抜け出し、目の前のチャンスや人の優しさにようやく気づくことができます。'],
+      ['cups', '5', 'カップの5', '倒れた3つの杯を見つめ、後ろの2つの杯に気づかない人物。喪失感と後悔。', ['喪失感', '後悔', '悲しみ', '落胆'], '失ったものばかりに目を向けて落ち込んでいますが、まだ残されている大切なものがあります。', ['立ち直り', '希望の発見', '前を向く', '受容'], '悲しみや後悔を乗り越え、残された希望に目を向けて再び歩き出すことができます。'],
+      ['cups', '6', 'カップの6', '花が入った杯を少女に渡す少年。懐かしい記憶と無邪気な優しさ。', ['懐かしさ', '純粋な愛', '再会', '癒やし'], '過去の温かい思い出や懐かしい人との再会が、今のあなたに深い癒やしと安心感を与えます。', ['過去への執着', '子供っぽさ', '前進できない', '依存'], '過去の栄光や思い出ばかりに浸り、現実の未来へ進むことをためらっています。'],
+      ['cups', '7', 'カップの7', '雲の中の7つの杯に浮かぶ幻想。多くの選択肢と夢見がちな状態。', ['夢と幻想', '多くの選択肢', '想像力', '迷い'], '魅力的な選択肢や夢が広がりますが、現実味に欠ける幻想も混ざっているため見極めが必要です。', ['現実直視', '決断', '目が覚める', '目標の明確化'], '幻想から覚め、本当に大切な一つの目標を選んで現実的な一歩を踏み出せます。'],
+      ['cups', '8', 'カップの8', '8つの杯を置いて月明かりの山へ向かう人物。さらなる高みへの旅立ち。', ['旅立ち', '卒業', '価値観の変化', '新たな探求'], 'これまで築いたものや居心地の良い場所を離れ、心の充実を求めて新しい道へ進みます。', ['未練', '中途半端', '逃避', '踏み出せない'], '現状に不満がありながらも離れる勇気がなく、迷い続けてしまっています。'],
+      ['cups', '9', 'カップの9', '9つの杯を背に満足げに腕を組む人物。願いの成就と物質・感情の満足。', ['願いが叶う', '満足感', '幸福', '達成'], '「ウィッシュカード」とも呼ばれ、心から望んでいた願いが叶い大きな満足感を得られます。', ['慢心', '欲張り', '期待外れ', '不摂生'], '満足するどころかさらに多くを求めて不満を抱いたり、食べ過ぎ・飲み過ぎに注意。'],
+      ['cups', '10', 'カップの10', '虹の下で手を取り合う家族。永続的な幸福と心の平和。', ['家庭円満', '心の平和', '深い絆', '最高の幸福'], '愛する人々との温かい絆に包まれ、心からの安らぎと永続的な幸福を実感できます。', ['家庭内の不和', 'すれ違い', '理想とのギャップ', '孤独'], '身近な人とのコミュニケーション不足から、心の距離や小さな摩擦が生じています。'],
+      ['cups', 'Page', 'カップのペイジ', '杯から顔を出す魚を見つめる若者。優しい感受性と嬉しい知らせ。', ['感受性', '優しい知らせ', '純粋', '芸術性'], '心が温まるような嬉しい知らせが届いたり、素直な優しさで人と接したりできます。', ['傷つきやすい', '現実逃避', '甘え', '情緒不安定'], '些細なことで傷つきやすく、空想の世界に逃げ込みたくなっている状態です。'],
+      ['cups', 'Knight', 'カップのナイト', '白馬で静かに杯を運ぶ騎士。ロマンチックな提案と誠実な愛。', ['ロマンス', '誠実な愛', '優しさ', '理想主義'], '心のこもった優しいアプローチや、魅力的な提案・お誘いが訪れるロマンチックな展開。', ['優柔不断', '気まぐれ', '口先だけ', '流されやすい'], '気分屋で一貫性がなく、甘い言葉だけで行動が伴わない態度に注意が必要です。'],
+      ['cups', 'Queen', 'カップのクイーン', '美しい装飾の杯を見つめる女王。深い共感力と無条件の愛。', ['共感力', '癒やし', '直感', '深い愛情'], '相手の気持ちを深く理解し、温かい愛と直感力で周囲を癒やすことができます。', ['感情に溺れる', '依存心', '被害妄想', '情緒不安定'], '他人の感情に巻き込まれすぎて疲弊したり、被害者意識が強くなったりしています。'],
+      ['cups', 'King', 'カップのキング', '荒波の上の玉座に座る穏やかな王。感情を律する寛大な包容力。', ['寛大さ', '精神的安定', '思いやり', '良き相談役'], 'どんな状況でも動じない穏やかな心と深い包容力で、周囲に安心感を与えます。', ['感情の抑圧', '優柔不断', '冷淡', '操作'], '本心を隠して表向きだけ穏やかに振る舞ったり、感情のコントロールを失ったりしています。'],
+
+      // Swords
+      ['swords', 'A', 'ソードのエース', '王冠を貫く一本の剣。真実の突破と明確な決断。', ['決断', '真実', '突破口', '知性の勝利'], '迷いを断ち切る明晰な判断力と強い意志によって、困難な状況を鮮やかに突破できます。', ['混乱', '攻撃的', '誤った判断', '暴走'], '言葉や判断が鋭すぎて周囲を傷つけたり、思考が混乱して結論を出せなかったりします。'],
+      ['swords', '2', 'ソードの2', '目隠しをして二本の剣を交差させる女性。均衡と決断の先送り。', ['均衡', '板挟み', '冷静な静観', '決断保留'], '二つの選択肢の間でバランスを保っています。感情を鎮め、冷静に状況を見極める時間です。', ['決断の時', '情報過多', '偏り', '嘘の発覚'], '見ないふりをしていた問題と向き合い、ついにどちらかを選ぶ決断を迫られます。'],
+      ['swords', '3', 'ソードの3', '三本の剣が突き刺さったハートと雨雲。心の痛みと悲しみの受容。', ['心の痛み', '悲しみ', 'ショック', '真実を知る'], '傷つく出来事や悲しみを経験しますが、痛みを受け入れることで心が浄化され強くなれます。', ['回復', '痛みの軽減', '過去の整理', '立ち直り'], '深い悲しみや心の傷が少しずつ癒え、前向きな気持ちを取り戻し始めています。'],
+      ['swords', '4', 'ソードの4', '教会で横たわり祈る騎士。心身の休息とエネルギーの充電。', ['休息', '充電', '静養', '一時休戦'], '今は無理に動かず、心と体をしっかり休ませてエネルギーを回復させることが最優先です。', ['活動再開', '回復', '焦り', '休息不足'], '十分な休息を経て再び動き出すタイミング。あるいは休むべき時に休めず無理をしています。'],
+      ['swords', '5', 'ソードの5', '剣を拾い集める勝者と背を向ける敗者。後味の悪い勝利と利己心。', ['対立', '利己的', '後味の悪さ', '敗北感'], '自分の利益や正しさだけを主張すると、たとえ勝っても大切な信頼を失う暗示です。', ['和解', '反省', '争いの終結', '手放し'], '無意味な勝ち負けにこだわるのをやめ、歩み寄りや冷静な反省ができるようになります。'],
+      ['swords', '6', 'ソードの6', '小舟で静かな水辺へ渡る親子。困難からの脱出と穏やかな移行。', ['移行', '旅立ち', '回復への道', '環境の変化'], '苦しかった状況から抜け出し、時間はかかっても確実に穏やかな場所へと向かっています。', ['足止め', '過去への執着', '解決の遅れ', '逃避'], '問題が解決しないまま逃げ出そうとしたり、気持ちの切り替えができず足止めされたりします。'],
+      ['swords', '7', 'ソードの7', '陣営から5本の剣を抱えて立ち去る人物。知略・機転、または秘密の行動。', ['機転', '戦略', '単独行動', '秘密'], '正面突破ではなく知恵と工夫を使って状況を乗り切るとき。ただし秘密主義になりすぎないよう注意。', ['発覚', '誠実さの回復', '計画の失敗', '助言を求める'], '隠し事や小細工が明るみに出る暗示。正々堂々と誠実に向き合うことで道が開けます。'],
+      ['swords', '8', 'ソードの8', '目隠しされ剣に囲まれた女性。思い込みによる自己制限。', ['身動きが取れない', '思い込み', '不安', '制限'], '周囲の状況ではなく、自分自身の「できない」という思い込みや恐れが自由を奪っています。', ['解放', '視野が広がる', '自由', '突破'], '自分を縛っていたネガティブな思い込みから解放され、解決策が見えてきます。'],
+      ['swords', '9', 'ソードの9', '夜中にベッドで顔を押さえる人物。過度な心配と眠れぬ夜。', ['不安と恐怖', '後悔', 'ストレス', '取り越し苦労'], '最悪の事態ばかりを想像して一人で悩み込んでいます。現実はあなたが思うほど悪くありません。', ['夜明け', '不安の軽減', '相談', '現実的な対処'], '一人で抱え込んでいた悩みを誰かに話すことで心が軽くなり、冷静さを取り戻せます。'],
+      ['swords', '10', 'ソードの10', '10本の剣を背に倒れる人物と夜明けの空。底打ちと完全なリセット。', ['底打ち', '終了', '敗北', '夜明け前'], 'これ以上悪くなりようがない「底」に到達しました。ここから先は運気が上昇していくのみです。', ['再生', '回復の兆し', '再起', '苦しみの終わり'], '最悪の状況を乗り越え、少しずつ気力と希望が蘇ってくる再生のサインです。'],
+      ['swords', 'Page', 'ソードのペイジ', '剣を構えて警戒する若者。鋭い観察眼と知的好奇心。', ['情報収集', '鋭い観察', '警戒心', '知的好奇心'], 'アンテナを高く張って情報を集め、冷静に状況を分析することで有利に動けます。', ['批判的', '噂話', '言葉のトゲ', '準備不足'], '人のアラ探しをしたり、無神経な言葉で相手を傷つけたりしないよう注意しましょう。'],
+      ['swords', 'Knight', 'ソードのナイト', '剣を掲げて猛スピードで駆ける騎士。迅速な行動と論理的突破。', ['迅速', '決断力', '論理的', '果敢'], '圧倒的なスピードと論理的な思考力で、障害を一気に突き破って前進します。', ['暴走', '攻撃的', '冷酷', '早とちり'], '結論を急ぎすぎて周囲の気持ちを置き去りにしたり、攻撃的な言動になったりしがちです。'],
+      ['swords', 'Queen', 'ソードのクイーン', '剣を真っ直ぐ掲げる知的な女王。自立心と冷静な判断力。', ['自立', '明晰さ', '公平', 'クールな知性'], '感情に流されない冷静な判断力と自立心で、物事の真実を的確に見抜きます。', ['冷淡', '批判的', '孤独', '厳しすぎ'], '正論を振りかざして周囲に厳しく当たりすぎ、孤立してしまう傾向に気をつけましょう。'],
+      ['swords', 'King', 'ソードのキング', '正面を見据え剣を持つ王。高い知性と公正なリーダーシップ。', ['知性', '公正な判断', '権威', '専門性'], '高い知性と豊富な経験に基づく客観的な判断で、組織や問題を正しく導きます。', ['冷酷', '独裁的', '計算高い', '融通が利かない'], '感情を無視して冷徹に人を裁いたり、自分の知性を悪用したりすることへの警告です。'],
+
+      // Pentacles
+      ['pentacles', 'A', 'ペンタクルのエース', '雲から差し出される輝く金貨。現実的な豊かさと成功の種。', ['豊かさの種', '収入・昇進', '実現', '安定の始まり'], '仕事や金銭面で確かな成果に繋がる新しいチャンスが訪れます。着実に形にしていきましょう。', ['浪費', '機会損失', '金銭面の不安', '準備不足'], 'せっかくのチャンスを活かせなかったり、計画性のない出費が増えたりする暗示。'],
+      ['pentacles', '2', 'ペンタクルの2', '無限大の帯で二つの金貨を操る青年。柔軟なバランスとやりくり。', ['バランス', '柔軟性', 'やりくり', 'マルチタスク'], '複数の仕事や予定を器用にこなし、変化の波を楽しみながらうまくバランスを取れます。', ['キャパオーバー', '不安定', '資金難', '迷い'], 'あれもこれもと抱え込みすぎてバランスが崩れ、収支やスケジュールが乱れています。'],
+      ['pentacles', '3', 'ペンタクルの3', '大聖堂の彫刻を建築家と修道士と確認する職人。チームワークと技術の評価。', ['協力', '技術の評価', 'チームワーク', '着実な成長'], '専門技術や真面目な仕事ぶりが認められ、周囲と協力しながら素晴らしい成果を築けます。', ['連携不足', '手抜き', '評価されない', '未熟'], 'チーム内のコミュニケーション不足や準備不足により、思うような仕上がりになりません。'],
+      ['pentacles', '4', 'ペンタクルの4', '金貨を頭と足と胸でしっかり抱え込む王。執着と保守的な姿勢。', ['安定志向', '貯蓄', '保守的', '執着'], '財産や地位をしっかり守り抜く堅実さがありますが、変化を恐れて守りに入りすぎています。', ['手放す', '浪費', '執着からの解放', 'ケチ'], 'お金や物への過度な執着を手放すとき。あるいは逆に衝動買いで散財してしまう暗示。'],
+      ['pentacles', '5', 'ペンタクルの5', '吹雪の中、教会のステンドグラスの前を歩く貧しい二人。困窮と孤立感。', ['困窮', '不安', '孤立感', '試練'], '経済的・精神的に苦しい状況を感じていますが、すぐそばに助けの手（教会）があります。', ['回復', '支援の到来', '困難の終わり', '希望'], '苦しい時期を抜け出し、周囲の助けや新しい収入源によって状況が改善し始めます。'],
+      ['pentacles', '6', 'ペンタクルの6', '天秤を持ち貧しい人に金貨を分け与える商人。ギブ＆テイクと寛大さ。', ['分かち合い', '支援', '公平な報酬', '寛大'], '適切なサポートを受けたり、逆に誰かを助けたりすることで、豊かな循環が生まれます。', ['不公平', '見返りを求める', '借金', '甘え'], '与えることと受け取ることのバランスが崩れ、損得勘定や依存関係が生じています。'],
+      ['pentacles', '7', 'ペンタクルの7', '実った金貨の木を見つめて思考する農夫。これまでの成果の振り返りと改善。', ['振り返り', '忍耐', '収穫前の評価', '工夫'], 'これまでの努力の成果を見直し、さらに大きく育てるための改善策を練るタイミングです。', ['不満', '焦り', '報われない努力', '投げ出し'], '期待したほどの実りがなく不満を感じていますが、やり方を変えることで道が開けます。'],
+      ['pentacles', '8', 'ペンタクルの8', '黙々と金貨を彫り続ける職人。地道な努力とスキルの習得。', ['地道な努力', 'スキルアップ', '集中', '職人気質'], '目の前の作業にコツコツと誠実に取り組むことで、確かな実力と信頼が身につきます。', ['マンネリ', '手抜き', '完璧主義', '空回り'], '単調な作業に飽きて集中力を欠いたり、細部にこだわりすぎて全体が見えなくなったりします。'],
+      ['pentacles', '9', 'ペンタクルの9', '豊かな庭園で鷹を腕に乗せる貴婦人。自立した豊かさと優雅な達成。', ['自立', '豊かさ', '優雅', '努力の結晶'], '自分の力で築き上げた豊かな環境と自由を楽しみ、精神的にも物質的にも満たされます。', ['見栄', '孤独', '浪費', '依存'], '表面的な豊かさや見栄にこだわったり、経済的・精神的な自立が揺らいだりしています。'],
+      ['pentacles', '10', 'ペンタクルの10', '繁栄する一族と犬が描かれたアーチ。世代を超えた繁栄と確固たる安定。', ['繁栄', '家庭の安定', '継承', '長期的な成功'], '仕事や家庭、財産において長期的な安定と繁栄がもたらされ、安心感に包まれます。', ['家族間の問題', '伝統への反発', '損失', '不安定'], '家庭内の意見対立や、長期的な計画の見直しが必要になるサインです。'],
+      ['pentacles', 'Page', 'ペンタクルのペイジ', '金貨を大切そうに両手で掲げる若者。真面目な学びと現実的なチャンス。', ['学び', '真面目', '新しい目標', '堅実'], '新しいスキルや資格の勉強を始めたり、将来の成功に繋がる堅実な一歩を踏み出したりします。', ['怠惰', '不注意', '現実逃避', '計画性のなさ'], 'やるべきことを先延ばしにしたり、細かなミスを見落としたりしやすい状態です。'],
+      ['pentacles', 'Knight', 'ペンタクルのナイト', '黒い馬の上で金貨を静かに見つめる騎士。誠実で着実な前進。', ['誠実', '着実', '責任感', '粘り強さ'], '派手さはなくても、一歩ずつ確実に目標に向かって進み続ける最も信頼できる姿勢です。', ['頑固', '停滞', '融通が利かない', '怠慢'], '慎重すぎてなかなか行動に移せなかったり、自分のやり方に固執して変化を拒んだりします。'],
+      ['pentacles', 'Queen', 'ペンタクルのクイーン', '豊かな自然に囲まれ金貨を抱く女王。現実的な優しさと母性的な包容力。', ['包容力', '堅実', '癒やし', '家庭的'], '現実的なサポートと温かい思いやりで、周囲の人々や環境を豊かに育みます。', ['過保護', '不安症', '物質主義', '自己犠牲'], '家族や周囲の世話を焼きすぎて自分が疲弊したり、お金や物のことばかり気になったりします。'],
+      ['pentacles', 'King', 'ペンタクルのキング', '葡萄の装飾の玉座に座る王。揺るぎない成功と経済的・社会的信頼。', ['成功', '安定', '信頼', '経営能力'], 'これまでの努力が大きな富と社会的地位として結実し、寛大さと安定感で周囲を支えます。', ['強欲', '頑固', '物質至上主義', '保守的'], 'お金や地位に執着しすぎて心が狭くなったり、保守的になりすぎて新しい挑戦を拒んだりします。']
+    ];
+
+    const MINOR_ARCANA = MINOR_RAW.map(([suit, number, name, symbol, upKw, upMean, revKw, revMean]) => ({
+      id: `minor_${suit}_${number.toLowerCase()}`,
+      number,
+      arcana: 'minor',
+      arcanaLabel: `小アルカナ・${SUIT_INFO[suit].name}`,
+      suit,
+      name,
+      fullName: name,
+      symbol,
+      uprightKeywords: upKw,
+      uprightMeaning: upMean,
+      reversedKeywords: revKw,
+      reversedMeaning: revMean
+    }));
+
+    // 全78枚統合リスト
+    const ALL_TAROT_CARDS = [...MAJOR_ARCANA, ...MINOR_ARCANA];
+
+    // ---------------------------------------------------------
+    // 3. スプレッドデータ（7種類）
+    // ---------------------------------------------------------
+    const SPREADS_DATA = [
+      {
+        id: 'one', name: 'ワンオラクル（1枚引き）', count: 1, difficulty: '★☆☆（入門）', layoutType: 'one',
+        summary: '最もシンプルでありながら奥深い展開法です。1枚のカードから核心的なメッセージや「今日の指針」「イエス・ノーの傾向」を直感的に受け取ります。',
+        positions: [
+          { num: 1, title: '結論・核心メッセージ', desc: '質問に対する最も重要な答え、または今あなたに必要なメッセージを示します。' }
+        ]
+      },
+      {
+        id: 'two', name: 'ツーオラクル（2枚引き）', count: 2, difficulty: '★☆☆（初級）', layoutType: 'two',
+        summary: '二つの要素を比較したり、原因と結果、顕在意識と潜在意識、自分と相手など「対になるテーマ」を読み解くのに最適なスプレッドです。',
+        positions: [
+          { num: 1, title: '自分の気持ち / 現状・選択肢A', desc: '質問者自身の立場や表面的な状況、あるいはAを選んだ場合の流れを示します。' },
+          { num: 2, title: '相手の気持ち / 対策・選択肢B', desc: '相手の立場や深層心理、問題への対策、あるいはBを選んだ場合の流れを示します。' }
+        ]
+      },
+      {
+        id: 'three', name: 'スリーカード（3枚引き）', count: 3, difficulty: '★★☆（基本）', layoutType: 'three',
+        summary: 'タロット占いの王道スプレッド。「過去・現在・未来」の時間軸や、「現状・原因・対策」など3つの視点から物語のように流れを読み解きます。',
+        positions: [
+          { num: 1, title: '過去（原因・背景）', desc: '現在の状況を生み出した過去の出来事や、これまでの経緯を示します。' },
+          { num: 2, title: '現在（今の状況）', desc: '今まさに起きている状況や、質問者の現在の心境を示します。' },
+          { num: 3, title: '未来（今後の展開）', desc: 'このまま進んだ場合に訪れる近未来の展開や結果を示します。' }
+        ]
+      },
+      {
+        id: 'cross', name: 'クロススプレッド（4枚引き）', count: 4, difficulty: '★★☆（中級）', layoutType: 'cross',
+        summary: '十字の形に4枚を配置し、悩みの核心と障害を浮き彫りにして具体的な解決策と未来の結果を導き出す実践的なスプレッドです。',
+        positions: [
+          { num: 1, title: '現状（テーマの核）', desc: '問題の中心となっている現在の状況やテーマを示します。' },
+          { num: 2, title: '障害・課題', desc: '解決を妨げている要因や、乗り越えるべき課題を示します。' },
+          { num: 3, title: '対策・アドバイス', desc: '障害を突破するために取るべき具体的な行動や心構えを示します。' },
+          { num: 4, title: '最終結果', desc: '対策を実行した先に待っている最終的な結果を示します。' }
+        ]
+      },
+      {
+        id: 'horseshoe', name: 'ホースシュースプレッド（7枚引き）', count: 7, difficulty: '★★★（中上級）', layoutType: 'horseshoe',
+        summary: '幸運を呼ぶ「馬蹄（U字型）」に7枚を並べるスプレッド。時間の流れに加えて、周囲の環境や取るべき態度、障害までバランスよく視ることができます。',
+        positions: [
+          { num: 1, title: '過去', desc: '問題の発端や過去の経緯を示します。' },
+          { num: 2, title: '現在', desc: '現在の状況や立ち位置を示します。' },
+          { num: 3, title: '近未来', desc: '近い将来に起こる変化や展開を示します。' },
+          { num: 4, title: '取るべき態度・助言', desc: 'より良い未来のために必要な行動や姿勢を示します。' },
+          { num: 5, title: '周囲の環境・他者の影響', desc: '周囲の人々の反応や外部環境の影響を示します。' },
+          { num: 6, title: '障害・注意点', desc: '気をつけるべき落とし穴や課題を示します。' },
+          { num: 7, title: '最終結果', desc: '一連の流れの先に到達する最終的な結論を示します。' }
+        ]
+      },
+      {
+        id: 'hexagram', name: 'ヘキサグラム（六芒星・7枚引き）', count: 7, difficulty: '★★★（中上級）', layoutType: 'hexagram',
+        summary: '上向きの三角形と下向きの三角形が重なる六芒星（ダビデの星）に展開。特に恋愛や人間関係において、自分と相手の心理と未来を立体的に読み解きます。',
+        positions: [
+          { num: 1, title: '過去', desc: '二人の関係や問題の過去の経緯を示します。' },
+          { num: 2, title: '現在', desc: '現在の関係性や状況を示します。' },
+          { num: 3, title: '近未来', desc: 'これから訪れる近い未来の展開を示します。' },
+          { num: 4, title: '対策・アドバイス', desc: '状況を好転させるための具体的な鍵を示します。' },
+          { num: 5, title: '相手の気持ち・周囲の状況', desc: '相手の深層心理や取り巻く環境を示します。' },
+          { num: 6, title: '自分の気持ち・本音', desc: '質問者自身の本当の気持ちや姿勢を示します。' },
+          { num: 7, title: '最終結論', desc: 'すべてを統合した最終的な結果を示します。' }
+        ]
+      },
+      {
+        id: 'celtic', name: 'ケルト十字スプレッド（10枚引き）', count: 10, difficulty: '★★★（上級・本格）', layoutType: 'celtic',
+        summary: '世界で最も有名な伝統的本格スプレッド。顕在意識・潜在意識・過去・未来・周囲・本音・最終結果まで、あらゆる角度から運命を深く精密に鑑定します。',
+        positions: [
+          { num: 1, title: '現在の状況', desc: '質問の核心となる現在の状況を示します。' },
+          { num: 2, title: '障害・影響（横向き）', desc: '現状に交差する障害や、影響を与えている要素を示します。' },
+          { num: 3, title: '顕在意識（理想・目標）', desc: '頭で意識している目標や表面的な考えを示します。' },
+          { num: 4, title: '潜在意識（根底・本音）', desc: '無意識の欲求や問題の根底にある原因を示します。' },
+          { num: 5, title: '過去', desc: '現在に繋がる過去の出来事を示します。' },
+          { num: 6, title: '近未来', desc: '近い将来に訪れる展開を示します。' },
+          { num: 7, title: '質問者の立場・本音', desc: '現在のあなたの姿勢や内面的な状態を示します。' },
+          { num: 8, title: '周囲の環境・相手の態度', desc: '周囲の人々や環境があなたに与える影響を示します。' },
+          { num: 9, title: '願望と恐れ', desc: '心の中で望んでいること、または恐れていることを示します。' },
+          { num: 10, title: '最終結果', desc: 'すべての要素が導き出す最終的な結末を示します。' }
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 4. タロットクイズ100問データベース
+    // ---------------------------------------------------------
+    const QUIZ_RAW = [
+      ['歴史', 'タロットカードが誕生したとされる15世紀の地域はどこ？', ['北イタリア', '古代エジプト', 'イギリス', 'スペイン'], 0, '現存する最古のタロット（ヴィスコンティ・スフォルツァ版など）は15世紀半ばの北イタリアの貴族たちの間で誕生しました。'],
+      ['歴史', '15世紀のイタリアでタロットはもともと何のために使われていた？', ['貴族のカードゲーム', '王の処刑の決定', '天気予報', '医学の治療'], 0, '誕生当初は「トリオンフィ（凱旋）」と呼ばれるトリックテイキング形式の遊戯用カードゲームでした。'],
+      ['歴史', '1909年に出版され、現代タロットのスタンダードとなったデッキは？', ['ウェイト・スミス版（ライダー版）', 'ヴィスコンティ版', 'トランプ版', 'ルノルマン版'], 0, 'アーサー・エドワード・ウェイトと画家パメラ・コールマン・スミスによるウェイト・スミス版は、小アルカナすべてに絵柄を描いたことで世界標準となりました。'],
+      ['基礎', 'タロットカードは全部で何枚で構成されている？', ['78枚', '52枚', '64枚', '100枚'], 0, '大アルカナ22枚＋小アルカナ56枚＝合計78枚で構成されています。'],
+      ['基礎', '「アルカナ（Arcana）」という言葉の元の意味は？', ['秘密・神秘', '運命・予言', '太陽・月', '王と騎士'], 0, 'ラテン語の「Arcanum（秘密・奥義）」の複数形が「Arcana」です。'],
+      ['基礎', '大アルカナは何番から何番までの計22枚で構成されている？', ['0番〜21番', '1番〜22番', '0番〜20番', '1番〜21番'], 0, '0番「愚者」から始まり、21番「世界」で完結する計22枚です。'],
+      ['基礎', '小アルカナは4つのスート（組）がそれぞれ何枚ずつある？', ['14枚', '10枚', '12枚', '13枚'], 0, 'エース（1）〜10の数札10枚＋人物札（ペイジ・ナイト・クイーン・キング）4枚＝各14枚、計56枚です。'],
+      ['基礎', '小アルカナの「ワンド（棒）」に対応する四大元素は？', ['火', '水', '風', '地'], 0, 'ワンドは情熱・行動力・創造性を表す「火」のエレメントに対応します。'],
+      ['基礎', '小アルカナの「カップ（聖杯）」に対応する四大元素は？', ['水', '火', '風', '地'], 0, 'カップは感情・愛情・共感を表す「水」のエレメントに対応します。'],
+      ['基礎', '小アルカナの「ソード（剣）」に対応する四大元素は？', ['風', '火', '水', '地'], 0, 'ソードは知性・言葉・論理・試練を表す「風」のエレメントに対応します。'],
+      ['基礎', '小アルカナの「ペンタクル（金貨）」に対応する四大元素は？', ['地', '火', '水', '風'], 0, 'ペンタクルは物質・お金・現実的成果・安定を表す「地」のエレメントに対応します。'],
+      ['大アルカナ', '0番「愚者（The Fool）」の正位置が表す主なキーワードは？', ['自由・冒険・無限の可能性', '完成・達成・統合', '支配・統率力・責任', '崩壊・衝撃・アクシデント'], 0, '愚者は枠にとらわれない自由な魂と、新しい世界へ踏み出す純粋な冒険心を象徴します。'],
+      ['大アルカナ', 'I番「魔術師（The Magician）」の頭上に描かれているシンボルは？', ['無限大（∞）マーク', '三日月', '王冠', '太陽の輪'], 0, '魔術師の頭上には無限の可能性と永遠の循環を表す「無限大（レムニスケート）」が描かれています。'],
+      ['大アルカナ', 'II番「女教皇」の正位置が象徴するものは？', ['直感・知性・冷静な観察', '情熱・行動・勝利', '豊穣・母性・繁栄', '誘惑・執着・束縛'], 0, '女教皇は静寂の中で内面の声に耳を傾け、鋭い直感と知性で本質を見抜く力を表します。'],
+      ['大アルカナ', 'III番「女帝（The Empress）」が象徴するテーマは？', ['豊かさ・愛情・実り', '試練・忍耐・視点の転換', '終焉と再生', '孤独・内省・探求'], 0, '女帝は豊かな麦畑に囲まれ、愛・美・繁栄・母性的な恵みを受け取る喜びを表します。'],
+      ['大アルカナ', 'IV番「皇帝（The Emperor）」の玉座に彫られている動物は？', ['雄羊（おひつじ）', 'ライオン', '白い犬', 'スフィンクス'], 0, '皇帝の石の玉座には、牡羊座とリーダーシップ・行動力を象徴する4頭の雄羊が彫られています。'],
+      ['大アルカナ', 'V番「教皇（The Hierophant）」が表すキーワードは？', ['伝統・信頼・助言', '自由・無計画・冒険', '急展開・スピード', '不安・迷い・幻想'], 0, '教皇は社会のルールや伝統、経験豊富な指導者からの誠実なアドバイスを象徴します。'],
+      ['大アルカナ', 'VI番「恋人（The Lovers）」のカードに描かれている大天使は？', ['ラファエル', 'ミカエル', 'ガブリエル', 'ウリエル'], 0, '雲の中から男女を祝福しているのは、癒やしと調和を司る大天使ラファエルです。'],
+      ['大アルカナ', 'VII番「戦車（The Chariot）」を引いている2頭の生き物は？', ['白と黒のスフィンクス', '2頭の白い馬', 'ライオンと虎', '2頭の雄羊'], 0, '相反する感情や力を象徴する白と黒のスフィンクスを意志の力で制御して前進する姿が描かれています。'],
+      ['大アルカナ', 'VIII番「力（Strength）」のカードで女性が手なずけている動物は？', ['ライオン', '狼', '黒猫', '鷹'], 0, '力ずくではなく、愛と忍耐、強い精神力で本能（ライオン）を優しく手なずける真の強さを表します。'],
+      ['大アルカナ', 'IX番「隠者（The Hermit）」が手に持っているランタンの中で輝くものは？', ['六芒星（ヘキサグラム）', '三日月', '十字架', '薔薇'], 0, '隠者は真理と知恵の象徴である六芒星が輝くランタンを掲げ、自らの内面を照らしています。'],
+      ['大アルカナ', 'X番「運命の輪」の正位置が示す主な意味は？', ['転機・チャンス・好転', '停滞・執着・未練', '孤独・閉鎖的', '独裁・頑固'], 0, '運命の輪は予測不能な転機やチャンスの到来、物事が良い方向へ回り出すタイミングを示します。'],
+      ['大アルカナ', 'XI番「正義（Justice）」が左手に持っているものは？', ['天秤', 'ランタン', '地球儀', '聖杯'], 0, '右手に真実を切り開く剣、左手に公平な判断を測る天秤を持っています。'],
+      ['大アルカナ', 'XII番「吊るされた男」が逆さに吊るされながらも穏やかな表情をしている理由は？', ['視点を変えて悟りを得ているから', '助けを待っているから', '眠っているから', '罰を受けているから'], 0, '動けない試練の中で視点を180度変えることで、新しい気づきと精神的成長を得ているためです。'],
+      ['大アルカナ', 'XIII番「死神（Death）」のカードが持つ本質的な意味は？', ['終焉と再生・新しいスタート', '単なる不吉な出来事', '金銭的な成功', '優柔不断な選択'], 0, '死神は一つのサイクルの完全な終わりと、夜明けとともに始まる新しい再生を象徴します。'],
+      ['大アルカナ', 'XIV番「節制（Temperance）」の大天使は何をしている？', ['2つの杯の水を混ぜ合わせている', 'ラッパを吹いている', '剣を振り上げている', '本を読んでいる'], 0, '異なる性質のものを混ぜ合わせ、心地よい調和と循環を生み出す様子が描かれています。'],
+      ['大アルカナ', 'XV番「悪魔（The Devil）」に描かれた男女の鎖の特徴は？', ['ゆるくていつでも自分で外せる', '鍵がかけられて絶対外れない', '黄金でできている', '鎖は描かれていない'], 0, '悪魔の束縛や依存は、実は自分自身の執着が生み出しているものであり、意志次第で解放できることを示しています。'],
+      ['大アルカナ', 'XVI番「塔（The Tower）」で塔を破壊している自然現象は？', ['雷（稲妻）', '大洪水', '大地震', '竜巻'], 0, '天からの雷撃によって偽りの土台や傲慢さが打ち砕かれ、真実へと解放される衝撃を表します。'],
+      ['大アルカナ', 'XVII番「星（The Star）」の正位置が表すメッセージは？', ['希望・癒やし・明るい見通し', '崩壊・ショック・アクシデント', '束縛・依存・誘惑', '独裁・支配・責任'], 0, '試練の後に夜空に希望の星が輝き、心身の癒やしとインスピレーションが訪れる吉兆です。'],
+      ['大アルカナ', 'XVIII番「月（The Moon）」の正位置が示す心理状態は？', ['先が見えない不安・迷い・曖昧さ', '圧倒的な成功と祝福', '迷いのない決断', '家族の繁栄'], 0, '夜道のように先行きがはっきりせず、不安や迷い、潜在意識の揺らぎが生じやすい時期を表します。'],
+      ['大アルカナ', 'XIX番「太陽（The Sun）」のカードに描かれている花は？', ['ひまわり', '白い薔薇', 'ユリ', '蓮の花'], 0, '太陽の生命力と喜びを象徴するひまわりが咲き誇り、白馬に乗った無邪気な子供が描かれています。'],
+      ['大アルカナ', 'XX番「審判（Judgement）」の正位置が表す出来事は？', ['復活・覚醒・努力が報われる朗報', '迷いと疑心暗鬼', '新しい旅の始まり（0番）', '孤独な内省'], 0, '大天使のラッパの音とともに過去の努力が報われ、再起や覚醒のチャンスが訪れることを示します。'],
+      ['大アルカナ', 'XXI番「世界（The World）」が象徴する状態は？', ['完成・達成・ハッピーエンド', '準備不足・スタート前', '激しい競争・衝突', '試練と忍耐'], 0, '大アルカナ22枚の旅のゴールであり、すべてが調和し理想的な形で完成する最高のカードです。'],
+      ['小アルカナ', '小アルカナの人物札（コートカード）の4つの階級は、ペイジ・ナイト・クイーンとあと1つは？', ['キング', 'エンペラー', 'プリンス', 'デューク'], 0, 'ペイジ（小姓）・ナイト（騎士）・クイーン（女王）・キング（王）の4階級×4スート＝16枚です。'],
+      ['小アルカナ', '「ウィッシュカード（願いが叶うカード）」と呼ばれる小アルカナはどれ？', ['カップの9', 'ソードの3', 'ペンタクルの5', 'ワンドの10'], 0, '9つの杯を背に満足げに微笑む「カップの9」は、望みが叶い心が満たされるカードとして有名です。'],
+      ['小アルカナ', '3本の剣がハートに突き刺さっている悲しみ・心の痛みを表すカードは？', ['ソードの3', 'カップの3', 'ワンドの3', 'ペンタクルの3'], 0, '「ソードの3」は失恋やショック、心の痛みを受け入れて浄化する過程を表します。'],
+      ['小アルカナ', '急展開やスピード感ある吉報を表す、空を飛ぶ8本の棒のカードは？', ['ワンドの8', 'ソードの8', 'カップの8', 'ペンタクルの8'], 0, '「ワンドの8」は障害物がなく一気に物事が前進するスピード感あふれるカードです。'],
+      ['小アルカナ', 'コツコツと金貨を彫り続ける職人が描かれ、地道な努力とスキル習得を表すカードは？', ['ペンタクルの8', 'ワンドの8', 'カップの8', 'ソードの8'], 0, '「ペンタクルの8」は真面目な努力や技術の向上、職人気質な集中力を表します。'],
+      ['小アルカナ', '「相思相愛」「対等なパートナーシップ」を表す、男女が杯を交わすカードは？', ['カップの2', 'ワンドの2', 'ソードの2', 'ペンタクルの2'], 0, '「カップの2」はお互いの気持ちが通じ合い、信頼と愛で結ばれる関係を示します。'],
+      ['小アルカナ', '吹き荒れる雪の中、教会の前を歩く2人が描かれ「困窮・孤立感」を表すカードは？', ['ペンタクルの5', 'カップの5', 'ワンドの5', 'ソードの5'], 0, '「ペンタクルの5」は経済的・精神的な苦境を表しますが、すぐそばに救いの光があることも示唆します。'],
+      ['スプレッド', '「過去・現在・未来」の3つの時間軸で占う基本スプレッドは？', ['スリーカード', 'ワンオラクル', 'ケルト十字', 'ヘキサグラム'], 0, '3枚のカードを並べて時間の流れや原因・現状・結果を読み解く最も使いやすい基本展開法です。'],
+      ['スプレッド', '全10枚を使い、顕在意識・潜在意識・障害・周囲・最終結果まで深く占う伝統的スプレッドは？', ['ケルト十字スプレッド', 'ホースシュー', 'クロススプレッド', 'ツーオラクル'], 0, 'ケルト十字スプレッドは10枚のカードで問題のあらゆる側面を精密に分析する本格展開法です。'],
+      ['スプレッド', '上向きと下向きの三角形を重ねた「六芒星」の形に7枚を展開するスプレッドは？', ['ヘキサグラム', 'ホースシュー', 'ケルト十字', 'スリーカード'], 0, 'ヘキサグラムは7枚を使い、特に恋愛や人間関係における自分と相手の心理・未来を読み解くのに優れています。'],
+      ['スプレッド', 'U字型（馬蹄形）に7枚を展開し、幸運の流れと助言を読み解くスプレッドは？', ['ホースシュー', 'ヘキサグラム', 'クロススプレッド', 'ワンオラクル'], 0, 'ホースシュー（馬蹄形）は7枚で過去から未来への流れと取るべき態度、注意点をバランスよく視る展開法です。'],
+      ['実践', 'タロットカードが上下逆さまに出ることを何と呼ぶ？', ['逆位置（リバース）', '正位置（アップライト）', 'シャッフル', 'カット'], 0, '上下逆さまに出ることを「逆位置」と呼び、意味が弱まったり、過剰になったり、別の視点が必要であることを示します。']
+    ];
+
+    // 100問に拡張生成（基礎45問＋全78枚のカード知識問題55問＝計100問）
+    const QUIZ_100 = [
+      ...QUIZ_RAW.map(([cat, q, opts, ans, exp]) => ({ cat, q, opts, ans, exp })),
+      ...ALL_TAROT_CARDS.slice(0, 55).map((card, idx) => {
+        const otherCards = ALL_TAROT_CARDS.filter(c => c.id !== card.id);
+        const distractors = [
+          otherCards[(idx * 3 + 1) % otherCards.length].uprightKeywords.slice(0, 2).join('・'),
+          otherCards[(idx * 5 + 7) % otherCards.length].uprightKeywords.slice(0, 2).join('・'),
+          otherCards[(idx * 7 + 13) % otherCards.length].uprightKeywords.slice(0, 2).join('・')
+        ];
+        const correctOpt = card.uprightKeywords.slice(0, 2).join('・');
+        return {
+          cat: card.arcana === 'major' ? '大アルカナ応用' : '小アルカナ応用',
+          q: `「${card.fullName}」の正位置のキーワードとして最も適切な組み合わせはどれ？`,
+          opts: [correctOpt, ...distractors],
+          ans: 0,
+          exp: `「${card.fullName}」の正位置は【${card.uprightKeywords.join('・')}】などを表します。${card.uprightMeaning}`
+        };
+      })
+    ];
+
+    // ---------------------------------------------------------
+    // 5. カスタム画像管理＆GitHub用ローカルフォルダ連携
+    // ---------------------------------------------------------
+    // GitHubにアップする際のフォルダ名設定（HTMLと同じ階層に images フォルダを作成）
+    const IMAGE_FOLDER_PATH = './images';
+
+    // 全78枚のデフォルト画像パスを自動取得（大アルカナ: 0〜21.png / 小アルカナ: w1〜14, c1〜14, s1〜14, q1〜14.png）
+    function getDefaultImagePath(card) {
+      if (card.arcana === 'major') {
+        return `${IMAGE_FOLDER_PATH}/${card.number}.png`;
+      }
+      const prefixMap = {
+        cups: 'c',
+        pentacles: 'q',
+        swords: 's',
+        wands: 'w'
+      };
+      const rankMap = {
+        'A': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7,
+        '8': 8, '9': 9, '10': 10, 'Page': 11, 'Knight': 12, 'Queen': 13, 'King': 14
+      };
+      const prefix = prefixMap[card.suit];
+      const num = rankMap[card.number];
+      if (prefix && num) {
+        return `${IMAGE_FOLDER_PATH}/${prefix}${num}.png`;
+      }
+      return null;
+    }
+
+    const STORAGE_KEYS = {
+      CUSTOM_IMAGES: 'arcana_academy_custom_images_v1',
+      SPREAD_IMAGES: 'arcana_academy_spread_images_v1',
+      MEMOS: 'arcana_academy_reading_memos_v1',
+      QUIZ_SCORE: 'arcana_academy_quiz_solved_v1'
+    };
+
+    let customImages = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_IMAGES) || '{}');
+    let spreadImages = JSON.parse(localStorage.getItem(STORAGE_KEYS.SPREAD_IMAGES) || '{}');
+    let readingMemos = JSON.parse(localStorage.getItem(STORAGE_KEYS.MEMOS) || '[]');
+    let solvedQuizIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.QUIZ_SCORE) || '[]'));
+
+    // デフォルトの神秘的SVGカードアート生成（画像未読み込み時のフォールバック）
+    function getDefaultSvgCardHtml(card, isReversed = false, heightClass = 'h-48') {
+      const rotateClass = isReversed ? 'card-reversed' : '';
+      let iconClass = 'fa-star';
+      let accentColor = '#d4af37';
+
+      if (card.arcana === 'minor') {
+        if (card.suit === 'wands') { iconClass = 'fa-fire'; accentColor = '#f87171'; }
+        if (card.suit === 'cups') { iconClass = 'fa-droplet'; accentColor = '#60a5fa'; }
+        if (card.suit === 'swords') { iconClass = 'fa-wind'; accentColor = '#67e8f9'; }
+        if (card.suit === 'pentacles') { iconClass = 'fa-coins'; accentColor = '#34d399'; }
+      } else {
+        const majorIcons = ['fa-dog', 'fa-wand-magic-sparkles', 'fa-moon', 'fa-crown', 'fa-chess-king', 'fa-key', 'fa-heart', 'fa-horse', 'fa-paw', 'fa-lantern', 'fa-dharmachakra', 'fa-scale-balanced', 'fa-anchor', 'fa-skull', 'fa-glass-water', 'fa-fire-flame-curved', 'fa-bolt', 'fa-star', 'fa-cloud-moon', 'fa-sun', 'fa-bullhorn', 'fa-globe'];
+        iconClass = majorIcons[card.number] || 'fa-star';
+      }
+
+      return `
+        <div class="w-full ${heightClass} rounded-xl bg-gradient-to-b from-mystic-800 via-mystic-900 to-mystic-950 border border-mystic-gold/40 flex flex-col items-center justify-between p-2.5 select-none relative overflow-hidden ${rotateClass} transition-transform duration-500">
+          <div class="absolute inset-1 border border-mystic-gold/20 rounded-lg pointer-events-none"></div>
+          <span class="font-cinzel text-[11px] font-bold text-mystic-gold tracking-widest">${card.roman || card.number}</span>
+          <div class="w-10 h-10 rounded-full flex items-center justify-center bg-mystic-950/80 border border-mystic-gold/30 shadow-inner" style="color: ${accentColor}">
+            <i class="fa-solid ${iconClass} text-base"></i>
+          </div>
+          <div class="text-center">
+            <div class="font-serif text-[11px] font-bold text-white leading-tight">${card.name}</div>
+            ${card.en ? `<div class="font-cinzel text-[8px] text-gray-400 tracking-wider mt-0.5">${card.en}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // カード画像またはSVGアートの取得（1.手動アップロード画像 > 2.GitHubの ./images/*.png > 3.デフォルトSVG）
+    function getCardVisualHtml(card, isReversed = false, heightClass = 'h-48') {
+      const rotateClass = isReversed ? 'card-reversed' : '';
+      // 手動アップロード画像があれば優先、なければ全78枚の ./images/*.png を自動参照
+      const imgUrl = customImages[card.id] || getDefaultImagePath(card);
+
+      if (imgUrl) {
+        // 画像がまだフォルダに無い場合（プレビュー時など）は onerror で自動的にSVGデザインへ切り替え
+        return `
+          <div class="w-full ${heightClass} rounded-xl overflow-hidden bg-mystic-950 flex items-center justify-center relative border border-mystic-gold/30">
+            <img src="${imgUrl}" alt="${card.name}" 
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
+                 class="w-full h-full object-contain bg-mystic-950 ${rotateClass} transition-transform duration-500">
+            <div style="display:none;" class="w-full h-full">
+              ${getDefaultSvgCardHtml(card, isReversed, 'h-full')}
+            </div>
+          </div>
+        `;
+      }
+
+      return getDefaultSvgCardHtml(card, isReversed, heightClass);
+    }
+
+    // ---------------------------------------------------------
+    // 6. ナビゲーション＆UI制御
+    // ---------------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.tab === tabId) btn.classList.add('active');
+      });
+
+      // モバイルメニューを閉じる
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) {
+        sidebar.classList.add('-translate-x-full');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+    });
+    document.getElementById('close-menu-btn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // ---------------------------------------------------------
+    // 7. 大アルカナ22枚レンダリング＆詳細モーダル（画像設定）
+    // ---------------------------------------------------------
+    function renderMajorArcanaGrid() {
+      const grid = document.getElementById('major-arcana-grid');
+      grid.innerHTML = MAJOR_ARCANA.map(card => {
+        const hasCustom = Boolean(customImages[card.id]);
+        return `
+          <div onclick="openCardModal('${card.id}')" class="tarot-card-frame rounded-2xl p-3 cursor-pointer flex flex-col justify-between group relative">
+            ${hasCustom ? `<span class="absolute top-2 right-2 z-10 bg-mystic-gold text-mystic-950 text-[10px] font-bold px-1.5 py-0.5 rounded shadow">手動設定済</span>` : ''}
+            ${getCardVisualHtml(card, false, 'h-44 sm:h-48')}
+            <div class="mt-3 text-center">
+              <div class="text-xs text-mystic-gold font-cinzel">${card.roman}</div>
+              <h3 class="font-serif font-bold text-sm text-white group-hover:text-mystic-goldLight transition">${card.name}</h3>
+              <p class="text-[11px] text-gray-400 truncate mt-1">${card.uprightKeywords.slice(0, 3).join('・')}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCardModal(cardId) {
+      const card = ALL_TAROT_CARDS.find(c => c.id === cardId);
+      if (!card) return;
+
+      const modal = document.getElementById('card-detail-modal');
+      const content = document.getElementById('modal-card-content');
+
+      content.innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+          <div class="w-44 shrink-0 space-y-2">
+            ${getCardVisualHtml(card, false, 'h-64')}
+            <div class="text-center">
+              <label class="cursor-pointer inline-flex items-center justify-center w-full py-2 px-3 rounded-xl bg-mystic-gold/20 hover:bg-mystic-gold/30 border border-mystic-gold text-mystic-goldLight text-xs font-bold transition">
+                <i class="fa-solid fa-upload mr-1.5"></i>画像ファイルを設定
+                <input type="file" accept="image/*" class="hidden" onchange="handleCardImageUpload(event, '${card.id}')">
+              </label>
+              ${customImages[card.id] ? `
+                <button onclick="removeCardImage('${card.id}')" class="mt-1.5 text-[11px] text-red-400 hover:underline block w-full">
+                  手動画像を削除して標準に戻す
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="flex-1 space-y-4">
+            <div>
+              <span class="text-xs bg-mystic-purple/30 text-mystic-accent px-2.5 py-0.5 rounded-full font-bold">${card.arcanaLabel}</span>
+              <h3 class="text-2xl font-serif font-bold text-white mt-1">${card.fullName}</h3>
+              ${card.en ? `<p class="font-cinzel text-xs text-mystic-gold tracking-widest">${card.en}</p>` : ''}
+            </div>
+
+            <div class="bg-mystic-950/70 p-3.5 rounded-xl border border-mystic-gold/20">
+              <div class="text-xs font-bold text-mystic-gold mb-1"><i class="fa-solid fa-eye mr-1"></i>カードの象徴・絵柄の意味</div>
+              <p class="text-xs text-gray-300 leading-relaxed">${card.symbol}</p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="bg-emerald-950/40 border border-emerald-500/30 p-3.5 rounded-xl">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-arrow-up mr-1"></i>正位置（Upright）</span>
+                </div>
+                <div class="text-xs font-bold text-emerald-200 mb-1">キーワード：${card.uprightKeywords.join(' / ')}</div>
+                <p class="text-xs text-gray-200 leading-relaxed">${card.uprightMeaning}</p>
+              </div>
+
+              <div class="bg-rose-950/40 border border-rose-500/30 p-3.5 rounded-xl">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-rose-400"><i class="fa-solid fa-arrow-down mr-1"></i>逆位置（Reversed）</span>
+                </div>
+                <div class="text-xs font-bold text-rose-200 mb-1">キーワード：${card.reversedKeywords.join(' / ')}</div>
+                <p class="text-xs text-gray-200 leading-relaxed">${card.reversedMeaning}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCardModal() {
+      document.getElementById('card-detail-modal').classList.add('hidden');
+    }
+
+    // 画像をリサイズ圧縮してBase64保存（LocalStorage容量節約のため）
+    function handleCardImageUpload(event, cardId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 360;
+          const scale = MAX_WIDTH / img.width;
+          canvas.width = MAX_WIDTH;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          try {
+            customImages[cardId] = compressedDataUrl;
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_IMAGES, JSON.stringify(customImages));
+            renderMajorArcanaGrid();
+            openCardModal(cardId);
+            showToast('カード画像を登録しました！');
+          } catch (err) {
+            showToast('保存容量の上限に達しました。別の画像を削除してください。');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeCardImage(cardId) {
+      delete customImages[cardId];
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_IMAGES, JSON.stringify(customImages));
+      renderMajorArcanaGrid();
+      openCardModal(cardId);
+      showToast('標準画像設定に戻しました');
+    }
+
+    // ---------------------------------------------------------
+    // 8. 小アルカナ56枚レンダリング
+    // ---------------------------------------------------------
+    function filterMinorSuit(suitKey) {
+      document.querySelectorAll('.suit-filter-btn').forEach(btn => {
+        btn.className = 'suit-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-mystic-800 text-gray-300 border border-gray-700 transition';
+      });
+      const activeBtn = document.getElementById(`suit-btn-${suitKey}`);
+      const suit = SUIT_INFO[suitKey];
+      activeBtn.className = `suit-filter-btn px-4 py-2 rounded-xl text-sm font-bold ${suit.badgeBg} border border-current transition`;
+
+      document.getElementById('suit-overview-box').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="font-bold ${suit.color} text-base">${suit.name}</span>
+            <span class="text-xs ml-2 px-2 py-0.5 rounded bg-mystic-950 text-gray-300">対応元素：${suit.element}</span>
+          </div>
+        </div>
+        <p class="mt-2 text-xs sm:text-sm text-gray-300 leading-relaxed">${suit.desc}</p>
+      `;
+
+      // カード14枚描画（小アルカナも ./images/ のカード画像を表示）
+      const cards = ALL_TAROT_CARDS.filter(c => c.arcana === 'minor' && c.suit === suitKey);
+      const grid = document.getElementById('minor-arcana-grid');
+      grid.innerHTML = cards.map(card => `
+        <div onclick="openCardModal('${card.id}')" class="tarot-card-frame rounded-2xl p-4 cursor-pointer flex gap-4 items-start">
+          <div class="w-20 sm:w-24 shrink-0">
+            ${getCardVisualHtml(card, false, 'h-32 sm:h-36')}
+          </div>
+          <div class="flex-1 min-w-0 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-mystic-gold/20 pb-2 gap-2">
+              <h3 class="font-serif font-bold text-base text-white truncate">${card.fullName}</h3>
+              <span class="text-[11px] ${suit.badgeBg} px-2 py-0.5 rounded shrink-0">詳細</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <div class="bg-emerald-950/30 p-2.5 rounded-lg border border-emerald-500/20">
+                <span class="font-bold text-emerald-400">【正位置】${card.uprightKeywords.join('・')}</span>
+                <p class="text-gray-300 mt-1 leading-relaxed">${card.uprightMeaning}</p>
+              </div>
+              <div class="bg-rose-950/30 p-2.5 rounded-lg border border-rose-500/20">
+                <span class="font-bold text-rose-400">【逆位置】${card.reversedKeywords.join('・')}</span>
+                <p class="text-gray-300 mt-1 leading-relaxed">${card.reversedMeaning}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 9. スプレッド解説＆ビジュアル配置図＋画像添付
+    // ---------------------------------------------------------
+    let currentSpreadId = 'one';
+
+    function renderSpreadTabs() {
+      const container = document.getElementById('spread-selector-tabs');
+      container.innerHTML = SPREADS_DATA.map(sp => `
+        <button onclick="selectSpreadDetail('${sp.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${sp.id === currentSpreadId ? 'bg-mystic-gold text-mystic-950 shadow-lg' : 'bg-mystic-800 text-gray-300 hover:bg-mystic-700'}">
+          ${sp.name}
+        </button>
+      `).join('');
+    }
+
+    function getSpreadDiagramHtml(type) {
+      const slot = (n, label, extra = '') => `
+        <div class="spread-slot rounded-lg p-2 flex flex-col items-center justify-center text-center shadow-md ${extra}">
+          <span class="w-5 h-5 rounded-full bg-mystic-gold text-mystic-950 font-bold text-xs flex items-center justify-center mb-1">${n}</span>
+          <span class="text-[10px] text-mystic-goldLight leading-tight font-medium">${label}</span>
+        </div>
+      `;
+
+      if (type === 'one') {
+        return `<div class="flex justify-center py-6">${slot(1, '結論・核心', 'w-24 h-36')}</div>`;
+      }
+      if (type === 'two') {
+        return `<div class="flex justify-center gap-6 py-6">${slot(1, '自分 / 現状', 'w-24 h-36')}${slot(2, '相手 / 対策', 'w-24 h-36')}</div>`;
+      }
+      if (type === 'three') {
+        return `<div class="flex justify-center gap-4 py-6">${slot(1, '過去', 'w-22 h-32')}${slot(2, '現在', 'w-22 h-32')}${slot(3, '未来', 'w-22 h-32')}</div>`;
+      }
+      if (type === 'cross') {
+        return `
+          <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto py-4 place-items-center">
+            <div></div>${slot(3, '対策', 'w-20 h-28')}<div></div>
+            ${slot(1, '現状', 'w-20 h-28')}${slot(2, '障害', 'w-20 h-28')}${slot(4, '結果', 'w-20 h-28')}
+          </div>
+        `;
+      }
+      if (type === 'horseshoe') {
+        return `
+          <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto py-4 place-items-center">
+            ${slot(1, '過去', 'w-18 h-24')}<div></div>${slot(7, '最終結果', 'w-18 h-24 border-mystic-gold')}
+            ${slot(2, '現在', 'w-18 h-24')}${slot(4, '助言', 'w-18 h-24')}${slot(6, '障害', 'w-18 h-24')}
+            <div></div>${slot(3, '近未来', 'w-18 h-24')}${slot(5, '周囲環境', 'w-18 h-24')}
+          </div>
+        `;
+      }
+      if (type === 'hexagram') {
+        return `
+          <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto py-4 place-items-center">
+            <div></div>${slot(1, '過去', 'w-18 h-24')}<div></div>
+            ${slot(5, '相手・環境', 'w-18 h-24')}${slot(7, '最終結論', 'w-18 h-24 border-mystic-gold')}${slot(6, '自分の本音', 'w-18 h-24')}
+            ${slot(3, '近未来', 'w-18 h-24')}${slot(4, '対策', 'w-18 h-24')}${slot(2, '現在', 'w-18 h-24')}
+          </div>
+        `;
+      }
+      if (type === 'celtic') {
+        return `
+          <div class="grid grid-cols-4 gap-2 max-w-md mx-auto py-4 place-items-center">
+            <div></div>${slot(3, '顕在意識', 'w-16 h-22')}<div></div>${slot(10, '最終結果', 'w-16 h-22 border-mystic-gold')}
+            ${slot(5, '過去', 'w-16 h-22')}${slot(1, '現状/2障害', 'w-16 h-22')}${slot(6, '近未来', 'w-16 h-22')}${slot(9, '願望と恐れ', 'w-16 h-22')}
+            <div></div>${slot(4, '潜在意識', 'w-16 h-22')}<div></div>${slot(8, '周囲環境', 'w-16 h-22')}
+            <div></div><div></div><div></div>${slot(7, '本音・立場', 'w-16 h-22')}
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    function selectSpreadDetail(spreadId) {
+      currentSpreadId = spreadId;
+      renderSpreadTabs();
+      const sp = SPREADS_DATA.find(s => s.id === spreadId);
+      const customSpreadImg = spreadImages[sp.id];
+
+      document.getElementById('spread-detail-container').innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-mystic-gold/20 pb-4">
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs bg-mystic-gold/20 text-mystic-gold px-2.5 py-0.5 rounded-full font-bold">使用枚数：${sp.count}枚</span>
+                <span class="text-xs bg-mystic-800 text-gray-300 px-2.5 py-0.5 rounded-full">難易度：${sp.difficulty}</span>
+              </div>
+              <h3 class="text-xl md:text-2xl font-serif font-bold text-white mt-2">${sp.name}</h3>
+            </div>
+            <button onclick="jumpToPractice('${sp.id}')" class="px-4 py-2 rounded-xl bg-mystic-gold text-mystic-950 font-bold text-xs hover:opacity-90 transition shrink-0">
+              このスプレッドで練習する →
+            </button>
+          </div>
+
+          <p class="text-sm text-gray-300 leading-relaxed">${sp.summary}</p>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <!-- 左側：展開図ビジュアル＆画像アップロード -->
+            <div class="bg-mystic-950/70 border border-mystic-gold/30 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-mystic-gold"><i class="fa-solid fa-diagram-project mr-1.5"></i>カード配置図（展開レイアウト）</span>
+                <label class="cursor-pointer text-[11px] bg-mystic-800 hover:bg-mystic-700 text-mystic-goldLight px-2.5 py-1 rounded-lg border border-mystic-gold/30">
+                  <i class="fa-solid fa-image mr-1"></i>説明画像を添付
+                  <input type="file" accept="image/*" class="hidden" onchange="handleSpreadImageUpload(event, '${sp.id}')">
+                </label>
+              </div>
+
+              ${customSpreadImg ? `
+                <div class="space-y-2">
+                  <img src="${customSpreadImg}" alt="${sp.name}" class="w-full rounded-xl border border-mystic-gold/30">
+                  <button onclick="removeSpreadImage('${sp.id}')" class="text-xs text-red-400 hover:underline">添付画像を削除して図解に戻す</button>
+                </div>
+              ` : getSpreadDiagramHtml(sp.layoutType)}
+            </div>
+
+            <!-- 右側：各ポジションの意味解説 -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold text-mystic-gold mb-2"><i class="fa-solid fa-list-ol mr-1.5"></i>各ポジションが示す意味</div>
+              ${sp.positions.map(pos => `
+                <div class="bg-mystic-800/60 border border-mystic-gold/15 rounded-xl p-3 flex items-start space-x-3">
+                  <span class="w-6 h-6 rounded-full bg-mystic-gold text-mystic-950 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${pos.num}</span>
+                  <div>
+                    <div class="text-sm font-bold text-mystic-goldLight">${pos.title}</div>
+                    <p class="text-xs text-gray-300 mt-0.5 leading-relaxed">${pos.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSpreadImageUpload(event, spreadId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_WIDTH = 600;
+          const scale = MAX_WIDTH / img.width;
+          canvas.width = MAX_WIDTH;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          spreadImages[spreadId] = canvas.toDataURL('image/jpeg', 0.8);
+          localStorage.setItem(STORAGE_KEYS.SPREAD_IMAGES, JSON.stringify(spreadImages));
+          selectSpreadDetail(spreadId);
+          showToast('スプレッド解説画像を保存しました！');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSpreadImage(spreadId) {
+      delete spreadImages[spreadId];
+      localStorage.setItem(STORAGE_KEYS.SPREAD_IMAGES, JSON.stringify(spreadImages));
+      selectSpreadDetail(spreadId);
+    }
+
+    function jumpToPractice(spreadId) {
+      switchTab('practice');
+      document.getElementById('practice-spread-select').value = spreadId;
+      drawPracticeCards();
+    }
+
+    // ---------------------------------------------------------
+    // 10. タロットクイズ100問ロジック
+    // ---------------------------------------------------------
+    let currentQuizIndex = 0;
+    let quizMode = 'sequential';
+    let currentShuffledOptions = [];
+
+    function renderQuiz() {
+      const qData = QUIZ_100[currentQuizIndex];
+      document.getElementById('quiz-number-badge').textContent = `第 ${currentQuizIndex + 1} 問 / 全 ${QUIZ_100.length} 問`;
+      document.getElementById('quiz-category-badge').textContent = `カテゴリ：${qData.cat}`;
+      document.getElementById('quiz-question-text').textContent = qData.q;
+      document.getElementById('quiz-jump-input').value = currentQuizIndex + 1;
+      document.getElementById('quiz-total-score').textContent = solvedQuizIds.size;
+
+      // 選択肢をシャッフルして配置
+      const indexedOpts = qData.opts.map((text, idx) => ({ text, isCorrect: idx === qData.ans }));
+      for (let i = indexedOpts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indexedOpts[i], indexedOpts[j]] = [indexedOpts[j], indexedOpts[i]];
+      }
+      currentShuffledOptions = indexedOpts;
+
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = indexedOpts.map((opt, idx) => `
+        <button onclick="answerQuiz(${idx})" id="quiz-opt-btn-${idx}" class="quiz-opt-btn text-left p-4 rounded-xl bg-mystic-800/80 hover:bg-mystic-700 border border-mystic-gold/30 text-sm text-gray-200 transition flex items-center space-x-3">
+          <span class="w-6 h-6 rounded-full bg-mystic-950 text-mystic-gold font-bold text-xs flex items-center justify-center shrink-0">${['A', 'B', 'C', 'D'][idx]}</span>
+          <span>${opt.text}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+    }
+
+    function answerQuiz(selectedIdx) {
+      const qData = QUIZ_100[currentQuizIndex];
+      const selected = currentShuffledOptions[selectedIdx];
+      const buttons = document.querySelectorAll('.quiz-opt-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (currentShuffledOptions[idx].isCorrect) {
+          btn.classList.remove('bg-mystic-800/80', 'border-mystic-gold/30');
+          btn.classList.add('bg-emerald-900/60', 'border-emerald-400', 'text-white');
+        } else if (idx === selectedIdx && !selected.isCorrect) {
+          btn.classList.remove('bg-mystic-800/80', 'border-mystic-gold/30');
+          btn.classList.add('bg-rose-900/60', 'border-rose-400', 'text-white');
+        }
+      });
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      const fbExp = document.getElementById('quiz-feedback-explanation');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-950/50', 'border-emerald-500/50', 'bg-rose-950/50', 'border-rose-500/50');
+
+      if (selected.isCorrect) {
+        fbBox.classList.add('bg-emerald-950/50', 'border-emerald-500/50');
+        fbTitle.innerHTML = '<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1.5"></i>正解です！素晴らしい！</span>';
+        solvedQuizIds.add(currentQuizIndex);
+        localStorage.setItem(STORAGE_KEYS.QUIZ_SCORE, JSON.stringify([...solvedQuizIds]));
+        document.getElementById('quiz-total-score').textContent = solvedQuizIds.size;
+      } else {
+        fbBox.classList.add('bg-rose-950/50', 'border-rose-500/50');
+        fbTitle.innerHTML = '<span class="text-rose-400"><i class="fa-solid fa-circle-xmark mr-1.5"></i>惜しい！不正解です</span>';
+      }
+
+      fbExp.textContent = qData.exp;
+    }
+
+    function nextQuiz() {
+      if (quizMode === 'random') {
+        currentQuizIndex = Math.floor(Math.random() * QUIZ_100.length);
+      } else {
+        currentQuizIndex = (currentQuizIndex + 1) % QUIZ_100.length;
+      }
+      renderQuiz();
+    }
+
+    function prevQuiz() {
+      currentQuizIndex = (currentQuizIndex - 1 + QUIZ_100.length) % QUIZ_100.length;
+      renderQuiz();
+    }
+
+    function startQuizMode(mode) {
+      quizMode = mode;
+      document.getElementById('qmode-seq').className = mode === 'sequential'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-mystic-gold text-mystic-950'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-mystic-800 text-gray-300';
+      document.getElementById('qmode-rnd').className = mode === 'random'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-mystic-gold text-mystic-950'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-mystic-800 text-gray-300';
+
+      if (mode === 'random') {
+        currentQuizIndex = Math.floor(Math.random() * QUIZ_100.length);
+      }
+      renderQuiz();
+    }
+
+    function jumpToQuiz() {
+      const num = parseInt(document.getElementById('quiz-jump-input').value, 10);
+      if (num >= 1 && num <= QUIZ_100.length) {
+        currentQuizIndex = num - 1;
+        renderQuiz();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 11. スプレッド実践練習＆メモ保存機能（スプレッド固有のリアル配置対応）
+    // ---------------------------------------------------------
+    let currentPracticeDraw = null;
+
+    // 盤面上の1枚カードスロット生成ヘルパー
+    function renderBoardCardSlot(item, extraClass = '') {
+      return `
+        <div onclick="openCardModal('${item.card.id}')" title="クリックで詳細表示" class="cursor-pointer bg-mystic-900/90 hover:bg-mystic-800 border border-mystic-gold/40 hover:border-mystic-gold rounded-xl p-2 flex flex-col items-center text-center shadow-lg transition group ${extraClass}">
+          <div class="w-full flex items-center justify-center space-x-1 mb-1.5">
+            <span class="w-4 h-4 rounded-full bg-mystic-gold text-mystic-950 font-bold text-[10px] flex items-center justify-center shrink-0">${item.position.num}</span>
+            <span class="text-[10px] sm:text-xs font-bold text-mystic-goldLight truncate">${item.position.title}</span>
+          </div>
+          <div class="w-20 sm:w-24 md:w-28 mx-auto">
+            ${getCardVisualHtml(item.card, item.isReversed, 'h-28 sm:h-36 md:h-40')}
+          </div>
+          <div class="mt-1.5 w-full">
+            <div class="text-xs font-serif font-bold text-white truncate group-hover:text-mystic-goldLight">${item.card.name}</div>
+            <span class="inline-block mt-0.5 text-[10px] font-bold px-1.5 py-0.2 rounded ${item.isReversed ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+              ${item.isReversed ? '逆位置' : '正位置'}
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    // スプレッドの種類に応じたカード配置盤面（ビジュアルレイアウト）を生成
+    function getSpreadBoardLayoutHtml(spreadId, drawn) {
+      // 1枚引き：中央配置
+      if (spreadId === 'one') {
+        return `
+          <div class="flex justify-center py-4">
+            <div class="w-44 sm:w-52">
+              ${renderBoardCardSlot(drawn[0])}
+            </div>
+          </div>
+        `;
+      }
+
+      // 2枚引き：横並び2列
+      if (spreadId === 'two') {
+        return `
+          <div class="grid grid-cols-2 gap-4 max-w-md mx-auto py-4">
+            ${drawn.map(item => renderBoardCardSlot(item)).join('')}
+          </div>
+        `;
+      }
+
+      // 3枚引き：横並び3列（過去・現在・未来）
+      if (spreadId === 'three') {
+        return `
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl mx-auto py-4">
+            ${drawn.map(item => renderBoardCardSlot(item)).join('')}
+          </div>
+        `;
+      }
+
+      // 4枚引き（クロススプレッド）：ご要望通り横並び一列（4列）
+      if (spreadId === 'cross') {
+        return `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto py-4">
+            ${drawn.map(item => renderBoardCardSlot(item)).join('')}
+          </div>
+        `;
+      }
+
+      // ホースシュー（7枚引き）：U字型（馬蹄形）配置
+      if (spreadId === 'horseshoe') {
+        return `
+          <div class="max-w-4xl mx-auto py-4 space-y-4">
+            <!-- 上段：1(過去) と 7(最終結果) と 6(障害) -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-6 items-center">
+              <div>${renderBoardCardSlot(drawn[0])}</div>
+              <div class="transform sm:translate-y-4">${renderBoardCardSlot(drawn[6], 'border-mystic-gold ring-1 ring-mystic-gold/50')}</div>
+              <div>${renderBoardCardSlot(drawn[5])}</div>
+            </div>
+            <!-- 中段：2(現在) と 5(周囲) -->
+            <div class="grid grid-cols-2 gap-8 sm:gap-24 max-w-2xl mx-auto">
+              <div>${renderBoardCardSlot(drawn[1])}</div>
+              <div>${renderBoardCardSlot(drawn[4])}</div>
+            </div>
+            <!-- 下段（馬蹄の底）：3(近未来) と 4(助言) -->
+            <div class="grid grid-cols-2 gap-4 sm:gap-8 max-w-md mx-auto">
+              <div>${renderBoardCardSlot(drawn[2])}</div>
+              <div>${renderBoardCardSlot(drawn[3])}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ヘキサグラム（7枚引き）：六芒星（ダビデの星）配置
+      if (spreadId === 'hexagram') {
+        return `
+          <div class="max-w-3xl mx-auto py-4 relative space-y-4">
+            <!-- 頂点（1：過去） -->
+            <div class="flex justify-center">
+              <div class="w-32 sm:w-40">${renderBoardCardSlot(drawn[0])}</div>
+            </div>
+            <!-- 上辺左右（5：相手 / 6：自分） -->
+            <div class="grid grid-cols-2 gap-8 sm:gap-28 max-w-2xl mx-auto">
+              <div class="w-32 sm:w-40 mx-auto">${renderBoardCardSlot(drawn[4])}</div>
+              <div class="w-32 sm:w-40 mx-auto">${renderBoardCardSlot(drawn[5])}</div>
+            </div>
+            <!-- 中央（7：最終結論） -->
+            <div class="flex justify-center">
+              <div class="w-32 sm:w-40">${renderBoardCardSlot(drawn[6], 'border-mystic-gold ring-1 ring-mystic-gold/50')}</div>
+            </div>
+            <!-- 下辺左右（3：近未来 / 2：現在） -->
+            <div class="grid grid-cols-2 gap-8 sm:gap-28 max-w-2xl mx-auto">
+              <div class="w-32 sm:w-40 mx-auto">${renderBoardCardSlot(drawn[2])}</div>
+              <div class="w-32 sm:w-40 mx-auto">${renderBoardCardSlot(drawn[1])}</div>
+            </div>
+            <!-- 下頂点（4：対策・アドバイス） -->
+            <div class="flex justify-center">
+              <div class="w-32 sm:w-40">${renderBoardCardSlot(drawn[3])}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ケルト十字（10枚引き）：カード同士が重ならないゆったりとした十字＋右4枚配置
+      if (spreadId === 'celtic') {
+        const celticCard = (item, extraClass = '') => `
+          <div onclick="openCardModal('${item.card.id}')" title="クリックで詳細表示" class="cursor-pointer bg-mystic-900/90 hover:bg-mystic-800 border border-mystic-gold/40 hover:border-mystic-gold rounded-xl p-1.5 sm:p-2 flex flex-col items-center text-center shadow-lg transition group ${extraClass}">
+            <div class="w-full flex items-center justify-center space-x-1 mb-1">
+              <span class="w-4 h-4 rounded-full bg-mystic-gold text-mystic-950 font-bold text-[10px] flex items-center justify-center shrink-0">${item.position.num}</span>
+              <span class="text-[10px] font-bold text-mystic-goldLight truncate">${item.position.title}</span>
+            </div>
+            <div class="w-16 sm:w-20 md:w-22 mx-auto">
+              ${getCardVisualHtml(item.card, item.isReversed, 'h-24 sm:h-28 md:h-32')}
+            </div>
+            <div class="mt-1 w-full">
+              <div class="text-[11px] font-serif font-bold text-white truncate group-hover:text-mystic-goldLight">${item.card.name}</div>
+              <span class="inline-block mt-0.5 text-[9px] font-bold px-1.5 rounded ${item.isReversed ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                ${item.isReversed ? '逆位置' : '正位置'}
+              </span>
+            </div>
+          </div>
+        `;
+
+        return `
+          <div class="max-w-5xl mx-auto py-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- 左側：十字エリア（9カラム） -->
+            <div class="lg:col-span-9 flex flex-col items-center space-y-3">
+              <!-- 上段：3(顕在意識) -->
+              <div class="w-28 sm:w-32">
+                ${celticCard(drawn[2])}
+              </div>
+
+              <!-- 中段：5(過去) ・ [1(現状) & 2(障害)] ・ 6(近未来) -->
+              <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 items-center">
+                <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[4])}</div>
+                <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[0], 'border-mystic-gold/70')}</div>
+                <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[1], 'border-amber-400/60')}</div>
+                <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[5])}</div>
+              </div>
+
+              <!-- 下段：4(潜在意識) -->
+              <div class="w-28 sm:w-32">
+                ${celticCard(drawn[3])}
+              </div>
+            </div>
+
+            <!-- 右側：4枚の柱エリア（3カラム）上から10, 9, 8, 7 -->
+            <div class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-2.5 border-t lg:border-t-0 lg:border-l border-mystic-gold/20 pt-4 lg:pt-0 lg:pl-5">
+              <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[9], 'border-mystic-gold ring-1 ring-mystic-gold/50')}</div>
+              <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[8])}</div>
+              <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[7])}</div>
+              <div class="w-full max-w-[135px] mx-auto">${celticCard(drawn[6])}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function drawPracticeCards() {
+      const spreadId = document.getElementById('practice-spread-select').value;
+      const deckType = document.getElementById('practice-deck-select').value;
+      const allowReversed = document.getElementById('practice-reversed-toggle').checked;
+
+      const sp = SPREADS_DATA.find(s => s.id === spreadId);
+      const pool = deckType === 'major'
+        ? ALL_TAROT_CARDS.filter(c => c.arcana === 'major')
+        : [...ALL_TAROT_CARDS];
+
+      // フィッシャー・イェーツのシャッフル
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const drawn = sp.positions.map((pos, idx) => {
+        const card = pool[idx];
+        const isReversed = allowReversed ? Math.random() < 0.5 : false;
+        return { position: pos, card, isReversed };
+      });
+
+      currentPracticeDraw = {
+        spreadName: sp.name,
+        cards: drawn
+      };
+
+      const stage = document.getElementById('practice-cards-stage');
+      stage.innerHTML = `
+        <!-- 1. スプレッドの実際の並び順（展開盤面） -->
+        <div class="bg-mystic-950/70 border border-mystic-gold/30 rounded-2xl p-4 sm:p-6">
+          <div class="flex items-center justify-between border-b border-mystic-gold/20 pb-3 mb-2">
+            <span class="text-sm font-serif font-bold text-mystic-goldLight">
+              <i class="fa-solid fa-sparkles mr-2 text-mystic-gold"></i>${sp.name} 展開レイアウト
+            </span>
+            <span class="text-xs text-gray-400">カードをクリックすると拡大解説が見られます</span>
+          </div>
+          ${getSpreadBoardLayoutHtml(spreadId, drawn)}
+        </div>
+
+        <!-- 2. 各ポジションのカード詳細リーディング解説 -->
+        <div class="space-y-3 pt-2">
+          <h4 class="text-sm font-serif font-bold text-mystic-goldLight">
+            <i class="fa-solid fa-book-open mr-2 text-mystic-gold"></i>展開されたカードの意味一覧
+          </h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${drawn.map(item => `
+              <div onclick="openCardModal('${item.card.id}')" class="tarot-card-frame rounded-2xl p-4 cursor-pointer flex flex-col justify-between space-y-3">
+                <div class="flex items-center justify-between border-b border-mystic-gold/20 pb-2">
+                  <span class="text-xs font-bold text-mystic-gold"><span class="inline-block w-5 h-5 rounded-full bg-mystic-gold text-mystic-950 text-center mr-1.5">${item.position.num}</span>${item.position.title}</span>
+                </div>
+
+                <div class="flex gap-3 items-start">
+                  <div class="w-20 shrink-0">
+                    ${getCardVisualHtml(item.card, item.isReversed, 'h-32')}
+                  </div>
+                  <div class="flex-1 space-y-1.5">
+                    <div>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded ${item.isReversed ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                        ${item.isReversed ? '逆位置（Reversed）' : '正位置（Upright）'}
+                      </span>
+                      <h4 class="font-serif font-bold text-base text-white mt-1">${item.card.name}</h4>
+                    </div>
+                    <p class="text-[11px] text-mystic-goldLight font-medium">
+                      ${(item.isReversed ? item.card.reversedKeywords : item.card.uprightKeywords).join('・')}
+                    </p>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                      ${item.isReversed ? item.card.reversedMeaning : item.card.uprightMeaning}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // メモ保存・読み込み処理
+    function saveReadingMemo() {
+      const question = document.getElementById('memo-question-input').value.trim() || '無題のリーディング';
+      const content = document.getElementById('memo-content-input').value.trim();
+
+      if (!content && !currentPracticeDraw) {
+        showToast('メモの内容を入力するか、先にカードを引いてください。');
+        return;
+      }
+
+      const newMemo = {
+        id: Date.now(),
+        date: new Date().toLocaleString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }),
+        question,
+        content,
+        spreadName: currentPracticeDraw ? currentPracticeDraw.spreadName : 'フリーメモ',
+        cardsSummary: currentPracticeDraw
+          ? currentPracticeDraw.cards.map(c => `${c.position.title}: ${c.card.name}(${c.isReversed ? '逆' : '正'})`)
+          : []
+      };
+
+      readingMemos.unshift(newMemo);
+      localStorage.setItem(STORAGE_KEYS.MEMOS, JSON.stringify(readingMemos));
+
+      document.getElementById('memo-question-input').value = '';
+      document.getElementById('memo-content-input').value = '';
+
+      const status = document.getElementById('memo-save-status');
+      status.classList.remove('opacity-0');
+      setTimeout(() => status.classList.add('opacity-0'), 2500);
+
+      renderSavedMemos();
+      showToast('リーディング記録を保存しました！');
+    }
+
+    function deleteReadingMemo(id) {
+      readingMemos = readingMemos.filter(m => m.id !== id);
+      localStorage.setItem(STORAGE_KEYS.MEMOS, JSON.stringify(readingMemos));
+      renderSavedMemos();
+      showToast('記録を削除しました');
+    }
+
+    function renderSavedMemos() {
+      const list = document.getElementById('saved-memos-list');
+      document.getElementById('saved-memos-count').textContent = `${readingMemos.length} 件`;
+
+      if (readingMemos.length === 0) {
+        list.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-gray-500 bg-mystic-950/40 rounded-xl border border-mystic-gold/10">まだ保存されたメモはありません。</div>`;
+        return;
+      }
+
+      list.innerHTML = readingMemos.map(memo => `
+        <div class="bg-mystic-900/80 border border-mystic-gold/25 rounded-xl p-4 space-y-2.5 flex flex-col justify-between">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] text-mystic-gold bg-mystic-950 px-2 py-0.5 rounded">${memo.spreadName}</span>
+                <span class="text-[10px] text-gray-400 ml-1.5">${memo.date}</span>
+                <h4 class="font-bold text-sm text-white mt-1">${memo.question}</h4>
+              </div>
+              <button onclick="deleteReadingMemo(${memo.id})" class="text-gray-500 hover:text-red-400 text-xs p-1" title="削除">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            ${memo.cardsSummary.length > 0 ? `
+              <div class="flex flex-wrap gap-1">
+                ${memo.cardsSummary.map(cs => `<span class="text-[10px] bg-mystic-800 text-mystic-goldLight px-2 py-0.5 rounded">${cs}</span>`).join('')}
+              </div>
+            ` : ''}
+
+            <p class="text-xs text-gray-300 whitespace-pre-wrap leading-relaxed bg-mystic-950/60 p-2.5 rounded-lg">${memo.content || '（メモ本文なし）'}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 11. 高速タロット辞書検索ロジック
+    // ---------------------------------------------------------
+    function searchDictionary() {
+      const query = document.getElementById('dictionary-search-input').value.trim().toLowerCase();
+      const resultsGrid = document.getElementById('dictionary-results-grid');
+
+      const filtered = ALL_TAROT_CARDS.filter(card => {
+        if (!query) return true;
+        const searchableText = [
+          card.fullName,
+          card.name,
+          card.en || '',
+          card.arcanaLabel,
+          card.symbol,
+          ...card.uprightKeywords,
+          card.uprightMeaning,
+          ...card.reversedKeywords,
+          card.reversedMeaning
+        ].join(' ').toLowerCase();
+        return searchableText.includes(query);
+      });
+
+      document.getElementById('dictionary-result-count').textContent = `${filtered.length} 枚のカードが見つかりました`;
+
+      if (filtered.length === 0) {
+        resultsGrid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400 text-sm">該当するカードが見つかりませんでした。別のキーワードでお試しください。</div>`;
+        return;
+      }
+
+      resultsGrid.innerHTML = filtered.map(card => `
+        <div onclick="openCardModal('${card.id}')" class="tarot-card-frame rounded-2xl p-4 cursor-pointer flex gap-4 items-start">
+          <div class="w-20 shrink-0">
+            ${getCardVisualHtml(card, false, 'h-32')}
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <div>
+              <span class="text-[10px] bg-mystic-purple/30 text-mystic-accent px-2 py-0.5 rounded">${card.arcanaLabel}</span>
+              <h3 class="font-serif font-bold text-base text-white mt-1 truncate">${card.fullName}</h3>
+            </div>
+            <div class="text-xs space-y-1">
+              <div class="text-emerald-300 truncate"><span class="font-bold">正：</span>${card.uprightKeywords.join('・')}</div>
+              <div class="text-rose-300 truncate"><span class="font-bold">逆：</span>${card.reversedKeywords.join('・')}</div>
+            </div>
+            <p class="text-[11px] text-gray-400 line-clamp-2 leading-relaxed">${card.uprightMeaning}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function clearDictionarySearch() {
+      document.getElementById('dictionary-search-input').value = '';
+      searchDictionary();
+    }
+
+    function setDictTag(tag) {
+      document.getElementById('dictionary-search-input').value = tag;
+      searchDictionary();
+    }
+
+    // ---------------------------------------------------------
+    // 12. 画像一括管理モーダル制御
+    // ---------------------------------------------------------
+    function openImageManagerModal() {
+      document.getElementById('image-manager-modal').classList.remove('hidden');
+    }
+    function closeImageManagerModal() {
+      document.getElementById('image-manager-modal').classList.add('hidden');
+    }
+    function resetAllCustomImages() {
+      customImages = {};
+      spreadImages = {};
+      localStorage.removeItem(STORAGE_KEYS.CUSTOM_IMAGES);
+      localStorage.removeItem(STORAGE_KEYS.SPREAD_IMAGES);
+      renderMajorArcanaGrid();
+      selectSpreadDetail(currentSpreadId);
+      closeImageManagerModal();
+      showToast('手動登録画像をすべてリセットしました');
+    }
+
+    // ---------------------------------------------------------
+    // 13. 初期起動処理
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMajorArcanaGrid();
+      filterMinorSuit('wands');
+      selectSpreadDetail('one');
+      renderQuiz();
+      renderSavedMemos();
+      searchDictionary();
+    });
+  </script>
+</body>
+</html>
